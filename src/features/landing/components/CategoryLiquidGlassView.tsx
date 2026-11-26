@@ -66,7 +66,7 @@ export function CategoryLiquidGlassView({
 
           <nav
             aria-label="Cambiar línea de productos"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-white/85 bg-[#FFFDF8]/55 backdrop-blur-xl p-1.5 shadow-[0_6px_24px_rgba(27,27,27,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]"
+            className="flex flex-wrap items-center gap-1 sm:gap-1.5 rounded-2xl sm:rounded-full border border-white/85 bg-[#FFFDF8]/55 backdrop-blur-xl p-1.5 shadow-[0_6px_24px_rgba(27,27,27,0.05),inset_0_1px_0_rgba(255,255,255,0.9)]"
           >
             {allCategories.map((cat) => {
               const isCurrent = cat.id === category.id;
@@ -74,7 +74,7 @@ export function CategoryLiquidGlassView({
                 <Link
                   key={cat.id}
                   href={`/productos/${cat.id}`}
-                  className={`rounded-full px-3.5 py-1.5 font-ui text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] transition-all ${
+                  className={`rounded-full px-3 sm:px-3.5 py-1.5 font-ui text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.07em] sm:tracking-[0.08em] transition-all ${
                     isCurrent
                       ? "bg-[#C09B5D] text-[#1B1B1B] shadow-xs"
                       : "text-[#1B1B1B]/75 hover:bg-[#FFFDF8]/85 hover:text-[#1B1B1B]"

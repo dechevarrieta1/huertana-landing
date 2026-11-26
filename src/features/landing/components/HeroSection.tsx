@@ -68,12 +68,12 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Columna Principal: Portada + Nuestra Esencia */}
           <div className="flex flex-col items-start lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#CCBFA4] bg-[#FFFDF8] px-3.5 py-1 font-ui text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#9B773C]">
+            <span className="inline-flex items-start sm:items-center gap-2 rounded-2xl sm:rounded-full border border-[#CCBFA4] bg-[#FFFDF8] px-3.5 py-1.5 sm:py-1 font-ui text-[10px] sm:text-[11px] font-medium uppercase leading-snug tracking-[0.16em] sm:tracking-[0.18em] text-[#9B773C]">
               <span
-                className="h-1.5 w-1.5 rounded-full bg-[#C09B5D]"
+                className="mt-1 sm:mt-0 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C09B5D]"
                 aria-hidden="true"
               />
-              {HUERTANA_ESSENCE.originBadge}
+              <span>{HUERTANA_ESSENCE.originBadge}</span>
             </span>
 
             <h1
