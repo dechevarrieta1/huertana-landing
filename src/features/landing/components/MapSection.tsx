@@ -1,6 +1,6 @@
-import { HUERTANA_BRAND, HUERTANA_TOURISM } from "../data/huertana.data";
+import { HUERTANA_BRAND } from "../data/huertana.data";
 import { InteractiveBranchesMap } from "./map/InteractiveBranchesMap";
-import { Store, Compass, MessageCircle } from "lucide-react";
+import { Store, MessageCircle } from "lucide-react";
 
 export function MapSection() {
   const wholesaleWaUrl = `https://wa.me/5492613432657?text=${encodeURIComponent(
@@ -38,11 +38,11 @@ export function MapSection() {
         {/* Mapa Interactivo Protagonista */}
         <InteractiveBranchesMap />
 
-        {/* Fila: Taller de Origen & Retiros */}
+        {/* Fila: Fábrica & Retiros */}
         <div className="mt-12 rounded-2xl border border-[#CCBFA4] bg-[#FBF7EB] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1">
             <span className="font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
-              Taller central & retiros oficiales
+              Fábrica & retiros oficiales
             </span>
             <h3 className="font-serif text-xl sm:text-2xl text-[#1B1B1B]">
               {HUERTANA_BRAND.streetAddress} · Mendoza
@@ -61,79 +61,40 @@ export function MapSection() {
               rel="noopener noreferrer"
               className="inline-flex flex-1 md:flex-initial items-center justify-center rounded-full bg-[#C09B5D] px-5 py-2.5 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#1B1B1B] hover:bg-[#AD874A] transition-colors shadow-xs"
             >
-              Cómo llegar a Maipú →
+              Cómo llegar
             </a>
           </div>
         </div>
 
-        {/* Dos tarjetas complementarias: Venta Mayorista y Turismo/Fábrica */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Tarjeta Venta Mayorista & Regalos Corporativos */}
-          <div className="rounded-2xl border border-[#CCBFA4] bg-[#FBF7EB] p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-[#9B773C]">
-                <Store className="h-5 w-5" />
-                <span className="font-ui text-[11px] font-bold uppercase tracking-[0.14em]">
-                  Venta Mayorista & Corporativos
-                </span>
-              </div>
-              <h3 className="mt-2 font-serif text-xl text-[#1B1B1B]">
-                ¿Querés vender nuestros productos en tu local?
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-[#1B1B1B]/75 leading-relaxed">
-                Abastecemos a vinotecas, almacenes naturales, charcuterías y
-                tiendas gourmet de todo el país, y armamos propuestas a medida
-                para regalos empresariales.
-              </p>
+        {/* Tarjeta protagonista a ancho completo: Venta Mayorista & Regalos Corporativos */}
+        <div className="mt-6 rounded-2xl border border-[#CCBFA4] bg-[#FBF7EB] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 text-[#9B773C]">
+              <Store className="h-5 w-5" aria-hidden="true" />
+              <span className="font-ui text-[11px] font-bold uppercase tracking-[0.14em]">
+                Venta Mayorista & Corporativos
+              </span>
             </div>
-            <div className="mt-5">
-              <a
-                href={wholesaleWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1B1B1B] px-5 py-2.5 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#FBF7EB] hover:bg-[#333333] transition-colors shadow-xs"
-              >
-                <MessageCircle className="h-3.5 w-3.5 text-[#C09B5D]" />
-                Consultar por WhatsApp →
-              </a>
-            </div>
+            <h3 className="mt-2 font-serif text-xl sm:text-2xl text-[#1B1B1B]">
+              ¿Querés vender nuestros productos en tu local?
+            </h3>
+            <p className="mt-2 text-xs sm:text-sm text-[#1B1B1B]/75 leading-relaxed">
+              Abastecemos a vinotecas, almacenes naturales, charcuterías y
+              tiendas gourmet de todo el país, y armamos propuestas a medida para
+              regalos empresariales.
+            </p>
           </div>
 
-          {/* Tarjeta Turismo & Experiencia en Fábrica */}
-          <div className="rounded-2xl border border-[#CCBFA4] bg-[#FBF7EB] p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-[#9B773C]">
-                <Compass className="h-5 w-5" />
-                <span className="font-ui text-[11px] font-bold uppercase tracking-[0.14em]">
-                  Turismo & Visitas Guiadas
-                </span>
-              </div>
-              <h3 className="mt-2 font-serif text-xl text-[#1B1B1B]">
-                Sumá Huertana a tu recorrido por Maipú
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-[#1B1B1B]/75 leading-relaxed">
-                Recibimos visitantes y agencias de 10 a 16 hs con reserva
-                previa: recorrido por nuestro taller artesanal y degustación
-                guiada de 12 a 15 variedades.
-              </p>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <a
-                href={HUERTANA_TOURISM.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C09B5D] px-5 py-2.5 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#1B1B1B] hover:bg-[#AD874A] transition-colors"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                Reservar visita →
-              </a>
-              <a
-                href="#turismo"
-                className="inline-flex items-center justify-center rounded-full border border-[#CCBFA4] bg-[#FFFDF8] px-4 py-2.5 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#1B1B1B] hover:border-[#C09B5D]"
-              >
-                Ver tarifas y brochure ↑
-              </a>
-            </div>
+          <div className="w-full md:w-auto shrink-0">
+            <a
+              href={wholesaleWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-full bg-[#1B1B1B] px-6 py-3 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#FBF7EB] hover:bg-[#333333] transition-colors shadow-xs"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-[#C09B5D]" aria-hidden="true" />
+              Consultar por WhatsApp →
+            </a>
           </div>
         </div>
       </div>
