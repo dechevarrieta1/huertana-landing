@@ -46,6 +46,45 @@ export interface BrandPrinciple {
   detail: string;
 }
 
+export interface EssenceAttribute {
+  id: string;
+  icon: "ingredients" | "gluten-free" | "plant-based";
+  title: string;
+  description: string;
+}
+
+export interface EssenceConfig {
+  eyebrow: string;
+  slogan: string;
+  originBadge: string;
+  description: string;
+  attributes: EssenceAttribute[];
+  aoveHighlight: {
+    badge: string;
+    title: string;
+    description: string;
+  };
+}
+
+export interface CatalogProductEntry {
+  name: string;
+  description: string;
+  usageSuggestion?: string;
+  pairings?: string[];
+}
+
+export interface CatalogSubgroup {
+  id: string;
+  title: string;
+  intro?: string;
+  items: CatalogProductEntry[];
+}
+
+export interface JamProcessStep {
+  label: string;
+  description: string;
+}
+
 export interface TourismReason {
   id: string;
   title: string;
@@ -135,6 +174,7 @@ export interface BrandConfig {
   originSubtitle: string;
   claim: string;
   familyTagline: string;
+  closingPhrase: string;
   moments: MomentOption[];
   location: string;
   addressShort: string;

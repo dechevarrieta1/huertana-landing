@@ -101,12 +101,12 @@ const slatePro = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "HUERTANA | Alimentos gourmet artesanales & Agroturismo en Mendoza",
+  title: "HUERTANA | Sabores genuinos de la familia · Mendoza, Argentina",
   description:
-    "Empresa familiar mendocina con 17 años elaborando mermeladas con 65% de fruta, delicatessen 100% vegetales con AOVE, salsas caseras libre de gluten y experiencias de turismo en Russell, Maipú.",
+    "Elaboración artesanal en Russell, Maipú, Mendoza: delicatessen vegetales con Aceite de Oliva Virgen Extra, ediciones especiales de tomate y mermeladas de autor con 65% de fruta. Sin conservantes ni colorantes y libre de gluten.",
   keywords: [
     "Huertana",
-    "mermeladas gourmet",
+    "mermeladas de autor",
     "delicatessen vegetales",
     "sin gluten",
     "sin TACC",
@@ -116,9 +116,9 @@ export const metadata: Metadata = {
     "Mendoza",
   ],
   openGraph: {
-    title: "HUERTANA | Alimentos gourmet artesanales & Agroturismo en Mendoza",
+    title: "HUERTANA | Sabores genuinos de la familia · Mendoza, Argentina",
     description:
-      "Mermeladas con 65% de fruta, delicatessen vegetales con AOVE, libre de gluten y visitas guiadas con degustación en Russell, Maipú, Mendoza.",
+      "Delicatessen vegetales con AOVE, ediciones especiales de tomate y mermeladas de autor con 65% de fruta. Sin conservantes y certificadas libres de gluten.",
     locale: "es_AR",
     type: "website",
   },

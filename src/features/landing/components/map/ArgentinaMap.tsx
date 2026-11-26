@@ -135,16 +135,16 @@ export function ArgentinaMap({
         {/* Sello editorial Huertana y pie artesanal en zona atlántica libre */}
         <div className="pointer-events-none absolute right-5 bottom-6 sm:right-7 sm:bottom-8 z-10 hidden sm:flex flex-col items-end text-right max-w-[230px]">
           <p className="font-serif italic text-base sm:text-xl font-medium text-[#1B1B1B] leading-tight">
-            Si hay mesa <br />
+            Sabores genuinos <br />
             <span className="font-semibold text-lg sm:text-2xl not-italic">
-              Argentina
+              de la familia
             </span>
           </p>
           <div className="mt-1.5 inline-block rounded-md bg-[#C09B5D] px-2.5 py-1 text-[11px] sm:text-xs font-serif font-bold tracking-wider text-[#1B1B1B] shadow-xs">
-            HAY HUERTANA
+            HUERTANA
           </div>
           <p className="mt-2 text-[10px] sm:text-[11px] font-sans text-[#1B1B1B]/70 leading-snug">
-            Alimentos genuinos nacidos en Russell, Maipú · Mendoza
+            Alimentos artesanales elaborados en Russell, Maipú · Mendoza
           </p>
 
           <div className="mt-4 flex items-center gap-2 opacity-90">

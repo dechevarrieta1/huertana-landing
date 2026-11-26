@@ -24,14 +24,14 @@ export function MapSection() {
             id="location-heading"
             className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1B1B1B] leading-tight"
           >
-            Si hay mesa Argentina, <br className="hidden sm:inline" />
-            <span className="italic text-[#9B773C]">hay HUERTANA</span>
+            {HUERTANA_BRAND.closingPhrase}
           </h2>
 
           <p className="mt-3 text-sm sm:text-base text-[#1B1B1B]/80 leading-relaxed font-sans">
-            Nacimos en Russell, Maipú. Hoy nuestros puntos de venta llevan
-            mermeladas con 65% de fruta, delicatessen 100% vegetales con AOVE y
-            salsas caseras libres de gluten a mesas de todo el país.
+            Elaboramos en Russell, Maipú, Mendoza. Encontrá nuestras
+            delicatessen saladas con AOVE, ediciones especiales de tomate y
+            mermeladas de autor con 65% de fruta en puntos de venta de todo el
+            país.
           </p>
         </div>
 

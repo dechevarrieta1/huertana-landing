@@ -27,7 +27,7 @@ export function Footer() {
                   {HUERTANA_BRAND.name}
                   <sup className="ml-0.5 text-[10px] font-ui align-super">®</sup>
                 </span>
-                <span className="mt-0.5 block font-ui text-[10px] font-medium uppercase tracking-[0.22em] text-[#C09B5D]">
+                <span className="mt-0.5 block font-ui text-[10px] font-medium uppercase tracking-[0.2em] text-[#C09B5D]">
                   {HUERTANA_BRAND.originSubtitle}
                 </span>
                 <p className="mt-1.5 font-serif text-sm italic text-[#CCBFA4]">
@@ -36,10 +36,12 @@ export function Footer() {
               </div>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[#FBF7EB]/75 max-w-sm">
-              {HUERTANA_BRAND.claim} · Elaboración artesanal de productos gourmet,
-              libres de gluten y sin conservantes químicos.{" "}
-              {HUERTANA_BRAND.location}.
+            <p className="mt-4 font-serif text-sm text-[#FBF7EB]/90 max-w-sm">
+              “{HUERTANA_BRAND.closingPhrase}”
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#FBF7EB]/70 max-w-sm">
+              Elaboración artesanal sin conservantes ni colorantes, certificada
+              libre de gluten. {HUERTANA_BRAND.location}.
             </p>
           </div>
 
@@ -75,7 +77,17 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#FBF7EB]/90 hover:text-[#C09B5D] transition-colors"
                 >
-                  Tienda online: huertana.mitiendanube.com →
+                  Sitio web / Tienda online: huertana.mitiendanube.com →
+                </a>
+              </li>
+              <li>
+                <a
+                  href={HUERTANA_BRAND.allProductsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FBF7EB]/90 hover:text-[#C09B5D] transition-colors"
+                >
+                  Catálogo completo online →
                 </a>
               </li>
               <li>

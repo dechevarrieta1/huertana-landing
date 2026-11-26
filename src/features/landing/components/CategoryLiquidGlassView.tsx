@@ -5,15 +5,25 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type {
+  CatalogSubgroup,
   CategoryItem,
   CategoryPropertyBadge,
+  JamProcessStep,
 } from "../types/huertana.types";
 import { FloatingPropertyPill } from "./BrochureAnimatedIcons";
+import { CatalogDetailsView } from "./CatalogDetailsView";
 
 interface CategoryLiquidGlassViewProps {
   category: CategoryItem;
   allCategories: CategoryItem[];
   propertyBadges: CategoryPropertyBadge[];
+  subgroups: CatalogSubgroup[];
+  jamProcess?: JamProcessStep[];
+  aoveHighlight?: {
+    badge: string;
+    title: string;
+    description: string;
+  };
 }
 
 const FLOATING_POSITIONS = [
@@ -27,6 +37,9 @@ export function CategoryLiquidGlassView({
   category,
   allCategories,
   propertyBadges,
+  subgroups,
+  jamProcess,
+  aoveHighlight,
 }: CategoryLiquidGlassViewProps) {
   return (
     <div className="relative overflow-hidden bg-[#FBF7EB] py-8 sm:py-12 lg:py-16">
@@ -144,6 +157,17 @@ export function CategoryLiquidGlassView({
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Catálogo detallado de productos y sugerencias de uso */}
+        <section className="mt-14 sm:mt-16 border-t border-[#CCBFA4]/60 pt-10">
+          <CatalogDetailsView
+            key={category.id}
+            category={category}
+            subgroups={subgroups}
+            jamProcess={jamProcess}
+            aoveHighlight={aoveHighlight}
+          />
         </section>
       </div>
     </div>

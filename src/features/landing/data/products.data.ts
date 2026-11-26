@@ -1,6 +1,8 @@
 import { env } from "@/lib/env";
 import type {
+  CatalogSubgroup,
   CategoryPropertyBadge,
+  JamProcessStep,
   ProductItem,
 } from "../types/huertana.types";
 
@@ -14,88 +16,434 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "mendoza-fruit",
       label: "65% Fruta · 35% Azúcar",
-      detail: "Fruta seleccionada de finca propia, Valle de Uco y zona Este.",
+      detail: "Fruta de estación en su estado óptimo de madurez.",
     },
     {
       icon: "artisan-craft",
-      label: "Cocción al vapor previa",
-      detail: "Preserva nutrientes, colores naturales y evita la oxidación.",
+      label: "Cocción lenta por evaporación",
+      detail: "Sin espesantes, gelificantes ni colorantes.",
     },
     {
       icon: "no-preservatives",
-      label: "Sin conservantes ni colorantes",
-      detail: "Sin endulzantes artificiales; recetas familiares antiguas.",
+      label: "Sin conservantes químicos",
+      detail: "Trozos reales de fruta, color vibrante y sabor natural.",
     },
     {
       icon: "gluten-free",
-      label: "Certificación libre de gluten",
+      label: "Certificado Libre de Gluten",
       detail: "Aptas Sin TACC y 100% de origen vegetal.",
     },
   ],
   salados: [
     {
-      icon: "plant-based",
-      label: "100% Vegetal",
-      detail: "Emulsiones y pastas ideales para reemplazar mayonesas comunes.",
+      icon: "aove",
+      label: "100% Aceite de Oliva Virgen Extra",
+      detail: "Ingrediente transversal en toda nuestra línea salada.",
     },
     {
-      icon: "aove",
-      label: "Con AOVE de Mendoza",
-      detail: "Aceite de oliva virgen extra como base noble de cada frasco.",
+      icon: "plant-based",
+      label: "100% Vegetal",
+      detail: "Aceitunas Arauco, legumbres y hortalizas frescas de estación.",
     },
     {
       icon: "no-preservatives",
       label: "Sin conservantes ni colorantes",
-      detail: "Cocción al vapor y lavado artesanal para cuidar sabor y sodio.",
+      detail: "Procesos cuidados (PCC) sin aditivos químicos.",
     },
     {
       icon: "gluten-free",
-      label: "Certificación libre de gluten",
-      detail: "Elaboración segura y artesanal a la vista en Russell, Maipú.",
+      label: "Certificado Libre de Gluten",
+      detail: "Elaboración controlada y producción visible.",
     },
   ],
   "seleccion-tomate": [
     {
       icon: "mendoza-fruit",
-      label: "Tomates maduros de Mendoza",
-      detail: "Cultivados bajo el sol mendocino con sabor equilibrado.",
+      label: "Tomate real de estación",
+      detail: "Solo tomate seleccionado, especias naturales y procesos cuidados.",
     },
     {
       icon: "aove",
-      label: "Verduras salteadas en AOVE",
-      detail: "Recetas listas para usar en pastas, asados y cocina diaria.",
+      label: "Con Aceite de Oliva Virgen Extra",
+      detail: "Base noble en creaciones especiales y salsas caseras.",
     },
     {
       icon: "no-preservatives",
-      label: "Sin conservantes artificiales",
-      detail: "100% natural, sin colorantes ni aditivos químicos.",
+      label: "Sin conservantes ni colorantes",
+      detail: "Sabor auténtico sin espesantes ni aditivos químicos.",
     },
     {
       icon: "gluten-free",
-      label: "Libre de gluten · Receta casera",
-      detail: "Calidez y sabor de hogar para toda la familia.",
+      label: "Certificado Libre de Gluten",
+      detail: "Apto Sin TACC para disfrutar en toda la cocina diaria.",
     },
   ],
   "gif-card": [
     {
       icon: "gift-share",
       label: "Presentes con identidad",
-      detail: "Pensados para agasajar con sabores genuinos de Mendoza.",
+      detail: "Pensados para llevar lo mejor de nuestra huerta a cada mesa.",
     },
     {
       icon: "star-quality",
-      label: "Hasta 45 variedades",
-      detail: "Combiná mermeladas gourmet, delicatessen vegetales y salsas.",
+      label: "Combinaciones a elección",
+      detail: "Mermeladas de autor, delicatessen saladas y ediciones especiales.",
     },
     {
       icon: "artisan-craft",
-      label: "Presentación artesanal",
-      detail: "Caja de madera reutilizable con interior desmontable o Gift Card.",
+      label: "Caja de madera reutilizable",
+      detail: "Interior desmontable de 4 divisiones o Gift Card digital.",
     },
     {
       icon: "gluten-free",
-      label: "100% Libre de gluten",
-      detail: "Un regalo seguro, noble y consciente para cualquier mesa.",
+      label: "Certificado Libre de Gluten",
+      detail: "Un regalo seguro, noble y 100% artesanal.",
+    },
+  ],
+};
+
+export const HUERTANA_JAM_PROCESS: JamProcessStep[] = [
+  {
+    label: "Materia Prima",
+    description:
+      "Fruta de estación cosechada en su estado óptimo de madurez organoléptica.",
+  },
+  {
+    label: "Técnica",
+    description:
+      "Sin espesantes, gelificantes ni colorantes. La consistencia se logra únicamente por evaporación paciente y concentración.",
+  },
+  {
+    label: "Resultado",
+    description:
+      "Mermeladas genuinas, con trozos de fruta, color vibrante y sabor característico.",
+  },
+];
+
+export const HUERTANA_CATALOG_GROUPS: Record<
+  "salados" | "seleccion-tomate" | "dulces" | "gif-card",
+  CatalogSubgroup[]
+> = {
+  salados: [
+    {
+      id: "aceitunas",
+      title: "Aceitunas",
+      intro:
+        "Intensidad y frescura en cuatro versiones, elaboradas con 100% aceitunas variedad Arauco seleccionadas y descarozadas.",
+      items: [
+        {
+          name: "Pasta de Aceituna Verde",
+          description: "Sabor auténtico y frutado de olivas jóvenes en su estado puro.",
+          pairings: ["Picadas", "Bruschettas", "Pizzas", "Sándwiches"],
+        },
+        {
+          name: "Pasta de Aceituna Verde Condimentada",
+          description:
+            "Con un blend de especias que despierta un sabor auténtico de campo.",
+          pairings: ["Tablas de quesos", "Panes tostados", "Carnes blancas"],
+        },
+        {
+          name: "Pasta de Aceituna Negra",
+          description: "Profunda, madura y de textura untuosa.",
+          pairings: ["Focaccias", "Pastas", "Ensaladas", "Aperitivos"],
+        },
+        {
+          name: "Pasta de Aceituna Negra Condimentada",
+          description: "Una experiencia intensa y especiada para paladares exigentes.",
+          pairings: ["Picadas", "Pizzas", "Bruschettas", "Tapas"],
+        },
+      ],
+    },
+    {
+      id: "legumbres",
+      title: "Legumbres · Proteína y Sabor",
+      intro:
+        "Cremosidad natural obtenida del 100% de legumbres cocidas en su punto justo y emulsionadas con AOVE.",
+      items: [
+        {
+          name: "Pasta de Garbanzo",
+          description:
+            "Nuestra receta de hummus, con jugo de limón exprimido y textura suave y cremosa.",
+          pairings: ["Pancitos caseros", "Vegetales", "Ensaladas", "Picadas"],
+        },
+        {
+          name: "Pasta de Poroto Negro",
+          description: "Una propuesta diferente y nutritiva, fresca y súper versátil.",
+          pairings: ["Tacos", "Tablas de quesos", "Wraps", "Bruschettas"],
+        },
+        {
+          name: "Pasta de Poroto Colorado",
+          description:
+            "Con el toque justo de carácter para quienes buscan un sabor con personalidad.",
+          pairings: ["Nachos", "Tacos", "Quesadillas", "Picadas"],
+        },
+      ],
+    },
+    {
+      id: "vegetales",
+      title: "Vegetales",
+      intro:
+        "Delicias de estación: 100% de la hortaliza fresca, cuidadosamente seleccionada, emulsionada con la nobleza del Aceite de Oliva Virgen Extra.",
+      items: [
+        {
+          name: "Alcaucila",
+          description:
+            "Corazón de alcauciles de estación y sus partes tiernas, emulsionados con AOVE.",
+          pairings: ["Picadas", "Sushi", "Bruschettas", "Milanesas", "Asados"],
+        },
+        {
+          name: "Esparraguera",
+          description: "Sabor herbáceo, fresco y único de los espárragos silvestres.",
+          pairings: ["Tostadas", "Picadas", "Milanesas", "Carnes asadas"],
+        },
+        {
+          name: "Babaganush",
+          description:
+            "Sabor suave de berenjenas cocidas al vapor con perejil, ajo y limón.",
+          pairings: ["Pan pita", "Bruschettas", "Vegetales asados", "Picadas"],
+        },
+        {
+          name: "Calabazeta",
+          description: "Cremosidad natural de calabaza con finas notas de pimienta.",
+          pairings: ["Bruschettas", "Milanesas", "Asados", "Picadas"],
+        },
+        {
+          name: "Cremolacha",
+          description:
+            "Color, energía y vitalidad de la remolacha en su máxima expresión.",
+          pairings: ["Ñoquis", "Carnes", "Bruschettas", "Emplatado"],
+        },
+        {
+          name: "Espinaqueta",
+          description: "Espinaca fresca con un toque cítrico y sabor auténtico.",
+          pairings: ["Fideos verdes", "Rellenos", "Bruschettas", "Milanesas"],
+        },
+        {
+          name: "Zanajioli",
+          description: "Zanahorias seleccionadas y alioli suave. Simple y sorprendente.",
+          pairings: ["Reemplazo de mayonesa", "Milanesas", "Hamburguesas", "Asados"],
+        },
+        {
+          name: "Morrona",
+          description:
+            "Pimientos morrones asados, tostados y especiados. Una debilidad de muchos.",
+          pairings: ["Picadas", "Bruschettas", "Milanesas", "Parrilla"],
+        },
+      ],
+    },
+  ],
+  "seleccion-tomate": [
+    {
+      id: "creaciones-especiales",
+      title: "Creaciones Especiales",
+      intro:
+        "Nuestros “tesoros” gastronómicos. Elaboraciones de autor diseñadas para quienes buscan un toque de distinción en cada bocado.",
+      items: [
+        {
+          name: "Pasta de Tomate",
+          description:
+            "Tomate deshidratado al sol, especiado y de sabor intenso. Un infaltable en tu cocina.",
+          pairings: ["Picadas", "Bruschettas", "Milanesas", "Pastas", "Asados"],
+        },
+        {
+          name: "Tomates Secos",
+          description:
+            "Tomates de selección deshidratados, conservados en AOVE, de consistencia carnosa y sabor único.",
+          pairings: ["Picadas", "Pastas al disco", "Guisos", "Pizzas"],
+        },
+        {
+          name: "Pesto de Albahaca",
+          description:
+            "Albahaca fresca, nueces, ajo seleccionado y AOVE. El aroma de la huerta en un clásico mediterráneo.",
+          pairings: ["Pastas", "Empanadas caprese", "Bruschettas", "Milanesas"],
+        },
+        {
+          name: "Salsa Huertana",
+          description:
+            "Nuestra receta secreta de la casa: berenjena, tomates y vegetales en equilibrio honesto y sorprendente.",
+          pairings: ["Asados", "Pollo al disco", "Pastas", "Papas", "Guisos"],
+        },
+        {
+          name: "Salsa Agridulce de Ciruela",
+          description:
+            "Agridulce de ciruelas de estación, especiadas con mostaza en grano y un blend secreto de especias aromáticas.",
+          pairings: ["Carré de cerdo", "Carnes", "Pescados", "Tablas de quesos"],
+        },
+        {
+          name: "Salsa Malbec",
+          description:
+            "Reducción artesanal de uva variedad Malbec. Un homenaje a nuestra tierra mendocina.",
+          pairings: ["Carnes rojas", "Quesos azules", "Peras al vino", "Postres"],
+        },
+      ],
+    },
+    {
+      id: "esenciales-cocina",
+      title: "Selección Tomate · Esenciales",
+      intro:
+        "Redescubrí los clásicos de todos los días: aquí solo hay tomate real, especias naturales y procesos cuidados.",
+      items: [
+        {
+          name: "Kétchup Huertana",
+          description:
+            "Tomate fresco en receta simple y tradicional que equilibra dulzor natural y acidez justa.",
+          pairings: ["Hamburguesas", "Papas rústicas", "Milanesas", "Picadas"],
+        },
+        {
+          name: "Salsa Barbacoa",
+          description:
+            "Tomates, ajo y cebolla con especias seleccionadas para una experiencia superior.",
+          pairings: ["Parrilla", "Costillas", "Hamburguesas", "Papas"],
+        },
+        {
+          name: "Salsa Picante de Tomate",
+          description:
+            "Tomate fresco con un picor complejo y vibrante, ideal para los sabores de campo y los fuegos.",
+          pairings: ["Empanadas", "Locros", "Asados", "Vegetales asados"],
+        },
+        {
+          name: "Passata",
+          description: "Puré de tomate seleccionado. Simple, puro… tomate real.",
+          pairings: ["Salsas caseras", "Pizzas", "Pastas", "Guisos"],
+        },
+        {
+          name: "Salsa Tuco",
+          description:
+            "Tomate y selección de verduras salteadas en AOVE. Lista para usar y disfrutar lo hecho en casa.",
+          pairings: ["Pastas", "Ñoquis de domingo", "Lasagna", "Guisos"],
+        },
+      ],
+    },
+  ],
+  dulces: [
+    {
+      id: "frutas-carozo",
+      title: "Frutas de Carozo",
+      items: [
+        {
+          name: "Damasco",
+          description:
+            "Equilibrio perfecto entre acidez y dulzor, con la textura pulposa típica de la fruta madura.",
+          pairings: ["Desayunos", "Pastafrola", "Budines", "Quesos"],
+        },
+        {
+          name: "Durazno",
+          description:
+            "Sabor redondo y veraniego; una mermelada dorada que preserva el aroma del durazno recién cosechado.",
+          pairings: ["Tostadas", "Budines", "Salsas agridulces"],
+        },
+        {
+          name: "Ciruela",
+          description:
+            "Intensa y con carácter, elaborada para resaltar las notas vibrantes y su acidez característica.",
+          pairings: ["Quesos semiduros", "Pastafrola", "Tostadas"],
+        },
+        {
+          name: "Cereza",
+          description:
+            "Una delicatessen sofisticada, con trocitos carnosos que estallan en sabor.",
+          pairings: ["Quesos crema", "Panificados", "Tortas"],
+        },
+      ],
+    },
+    {
+      id: "frutas-pepita",
+      title: "Frutas de Pepita",
+      items: [
+        {
+          name: "Manzana",
+          description:
+            "Textura fina y suave, con notas de cocción que resaltan el dulzor natural y le dan un sabor inconfundible.",
+          pairings: ["Panqueques", "Budines", "Tartas", "Desayunos"],
+        },
+        {
+          name: "Pera",
+          description:
+            "Perfume fresco y sutil. Color claro y translúcido, con sabor equilibrado y delicado.",
+          pairings: ["Quesos azules", "Quesos duros", "Vino Malbec"],
+        },
+        {
+          name: "Membrillo",
+          description:
+            "Receta propia de consistencia untable, fresca y rústica, con coloración rojiza natural por oxidación controlada.",
+          pairings: ["Pastafrola", "Quesos frescos", "Meriendas"],
+        },
+        {
+          name: "Jalea de Membrillo",
+          description:
+            "Consistencia de gel natural, transparente, brillante y de corte limpio.",
+          pairings: ["Quesos duros", "Yogurt con granola", "Pastelería"],
+        },
+      ],
+    },
+    {
+      id: "frutos-rojos",
+      title: "Frutos Rojos",
+      items: [
+        {
+          name: "Frutilla",
+          description: "Color rojo intenso y aroma primario preservado desde el primer bocado.",
+          pairings: ["Tostadas", "Waffles", "Yogures", "Postres"],
+        },
+        {
+          name: "Frambuesa",
+          description:
+            "Predominio de drupas enteras y sabor silvestre, con un equilibrio marcado entre dulzor y acidez orgánica.",
+          pairings: ["Cheesecake", "Chocolate amargo", "Queso brie"],
+        },
+        {
+          name: "Zarzamora",
+          description:
+            "Textura rústica con semillas pequeñas visibles. Sabor persistente y color púrpura profundo natural.",
+          pairings: ["Pan de campo", "Quesos estacionados", "Repostería"],
+        },
+      ],
+    },
+    {
+      id: "especialidades-regionales",
+      title: "Especialidades Regionales",
+      items: [
+        {
+          name: "Uva",
+          description:
+            "Granos seleccionados en reducción de mosto natural. Sabor dulce profundo con la esencia del viñedo mendocino.",
+          pairings: ["Tablas de quesos", "Pan tostado", "Salsas agridulces"],
+        },
+        {
+          name: "Higo",
+          description:
+            "Higos maduros en trozos grandes. Textura melosa con el crujiente natural de las semillas y final prolongado.",
+          pairings: ["Quesos estacionados", "Focaccias", "Tostadas"],
+        },
+        {
+          name: "Alcayota",
+          description:
+            "Dulce de fibra larga y translúcida. Textura firme y sabor suave, siguiendo el deshilachado tradicional.",
+          pairings: ["Empanadillas", "Pastelitos", "Nueces", "Quesos"],
+        },
+      ],
+    },
+  ],
+  "gif-card": [
+    {
+      id: "regalos",
+      title: "Cajas & Tarjetas de Regalo",
+      intro:
+        "Pensadas para llevar lo mejor de nuestra huerta a la cocina de quienes más querés o para presentes corporativos.",
+      items: [
+        {
+          name: "Box Huertana de Madera",
+          description:
+            "Caja de madera reutilizable con interior desmontable de 4 divisiones, 6 frascos a elección y 2 cucharas doradas de acero inoxidable.",
+          pairings: ["Regalos empresariales", "Cumpleaños", "Picadas y sobremesas"],
+        },
+        {
+          name: "Gift Card Huertana",
+          description:
+            "Tarjeta regalo digital por el monto que elijas, canjeable en toda nuestra tienda online.",
+          pairings: ["Cumpleaños", "Aniversarios", "Regalos a distancia"],
+        },
+      ],
     },
   ],
 };

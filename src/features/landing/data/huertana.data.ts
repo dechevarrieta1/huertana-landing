@@ -3,6 +3,7 @@ import type {
   BrandConfig,
   BrandPrinciple,
   CategoryItem,
+  EssenceConfig,
   GoogleReviewItem,
   MomentOption,
   NavItem,
@@ -82,7 +83,8 @@ export const HUERTANA_BRAND: BrandConfig = {
   name: "HUERTANA",
   originSubtitle: "MENDOZA · ARGENTINA",
   claim: "De la huerta a la mesa",
-  familyTagline: "Como lo hacían nuestras abuelas",
+  familyTagline: "Sabores genuinos de la familia.",
+  closingPhrase: "Llevá lo mejor de nuestra huerta a tu cocina.",
   moments: HUERTANA_MOMENTS,
   location: "Pedro Vargas 1765, Russell, Maipú, Mendoza, Argentina",
   addressShort: "Russell, Maipú · Mendoza",
@@ -101,68 +103,87 @@ export const HUERTANA_BRAND: BrandConfig = {
 };
 
 export const HUERTANA_NAV_ITEMS: NavItem[] = [
-  { label: "Nosotros", href: "/#inicio" },
-  { label: "Nuestros productos", href: "/#productos" },
+  { label: "Nuestra esencia", href: "/#inicio" },
+  { label: "Pilares", href: "/#pilares" },
+  { label: "Productos", href: "/#productos" },
   { label: "Turismo", href: "/#turismo" },
   { label: "Reseñas", href: "/#resenas" },
-  { label: "Ubicación", href: "/#ubicacion" },
+  { label: "Contacto", href: "/#ubicacion" },
 ];
+
+export const HUERTANA_ESSENCE: EssenceConfig = {
+  eyebrow: "Nuestra Esencia",
+  slogan: "Sabores genuinos de la familia.",
+  originBadge: "Elaboración Artesanal · Mendoza, Argentina",
+  description:
+    "En Huertana creemos en lo simple. Nuestra labor diaria es expresar el máximo potencial de las frutas y verduras frescas, respetando sus ciclos naturales para transformar ingredientes nobles en sabores genuinos. Elaboramos cada producto sin conservantes ni colorantes, manteniendo lo esencial: sabor, textura y origen.",
+  attributes: [
+    {
+      id: "ingredientes-reales",
+      icon: "ingredients",
+      title: "Ingredientes reales",
+      description: "Frutas y verduras frescas de estación, seleccionadas.",
+    },
+    {
+      id: "libre-de-gluten",
+      icon: "gluten-free",
+      title: "Certificado Libre de Gluten",
+      description: "Elaboración controlada y certificada Sin TACC.",
+    },
+    {
+      id: "cien-vegetal",
+      icon: "plant-based",
+      title: "100% Vegetal",
+      description: "Recetas elaboradas a base de ingredientes vegetales.",
+    },
+  ],
+  aoveHighlight: {
+    badge: "Ingrediente transversal · Línea salada",
+    title: "Aceite de Oliva Virgen Extra (AOVE)",
+    description:
+      "Utilizamos exclusivamente Aceite de Oliva Virgen Extra en todas nuestras recetas saladas, garantizando una calidad nutricional superior y un sabor auténtico.",
+  },
+};
+
+export const HUERTANA_PILLARS_INTRO =
+  "El compromiso detrás de cada frasco. Nuestra identidad se construye sobre tres pilares fundamentales que garantizan la excelencia de Huertana:";
 
 export const HUERTANA_PRINCIPLES: BrandPrinciple[] = [
   {
     num: "01",
-    title: "Aceite de oliva virgen extra",
+    title: "Calidad de Materia Prima",
     detail:
-      "AOVE de primera presión en frío e ingredientes nobles como base de cada conserva.",
+      "Entendemos que cuando una fruta o verdura es cosechada en su estado óptimo organoléptico y de sanidad, no hace falta nada más. Nuestra labor es custodiar esa perfección aplicando procesos cuidados y recetas tradicionales de familia que preserven su esencia, utilizando exclusivamente Aceite de Oliva Virgen Extra en toda nuestra línea salada.",
   },
   {
     num: "02",
-    title: "Recetas limpias",
+    title: "Procesos Cuidados (PCC)",
     detail:
-      "Hasta 45 variedades —mermeladas con 65% de fruta— sin conservantes ni colorantes químicos.",
+      "Diseñamos y monitoreamos cada etapa de elaboración mediante Puntos Críticos de Control. Desde el lavado hasta el tratamiento térmico, cada paso está estandarizado para preservar las propiedades organolépticas y asegurar la estabilidad de nuestras conservas sin necesidad de aditivos químicos.",
   },
   {
     num: "03",
-    title: "Libre de gluten (Sin TACC)",
+    title: "Inocuidad, higiene y Producción Visible",
     detail:
-      "Elaboración segura y 100% vegetal para disfrutar y compartir en cada mesa.",
-  },
-  {
-    num: "04",
-    title: "Elaboración a la vista",
-    detail:
-      "Taller artesanal abierto en Pedro Vargas 1765, en el corazón de los caminos del vino.",
+      "“Producción Visible” es nuestro lema: elaboración artesanal a la vista, rigor higiénico en cada etapa y transparencia total en cada frasco que llega a tus manos.",
   },
 ];
 
 export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
   {
-    id: "dulces",
-    title: "Mermeladas gourmet",
-    momentTrigger: "Si hay sobremesa que se alarga o desayuno familiar...",
-    momentSolution: "hay Mermelada Huertana",
-    subtitle: "65% fruta mendocina · 35% azúcar",
-    description:
-      "Elaboradas con fruta madurada bajo el sol de Mendoza, sin conservantes ni químicos. Ideales para compartir charlas largas alrededor de la mesa.",
-    badge: "65% Fruta · Sin Conservantes",
-    highlights: ["Pera", "Durazno", "Cereza", "Uva", "Salsa Malbec", "Damasco"],
-    placeholderLabel: "FOTO: Frascos Mermeladas Gourmet",
-    imageSrc: "/images/category-mermeladas.webp",
-    imageAlt:
-      "Cuchara con mermelada artesanal Huertana sobre pocillo blanco, frutillas frescas y frasco de mermelada",
-    imagePosition: "object-[50%_48%]",
-    storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/dulces/`,
-  },
-  {
     id: "salados",
-    title: "Delicatessen",
-    momentTrigger: "Si hay picada entre amigos y copa de vino...",
-    momentSolution: "hay Delicatessen Huertana",
-    subtitle: "Pastas vegetales con Aceite de Oliva Virgen Extra",
+    title: "Delicatessen Saladas",
+    momentTrigger: "Aceitunas Arauco, legumbres y vegetales de estación",
+    momentSolution: "Delicatessen Saladas Huertana",
+    subtitle: "Emulsionadas exclusivamente con Aceite de Oliva Virgen Extra",
     description:
-      "100% vegetales, libres de gluten y enriquecidas con AOVE mendocino. Creadas para disfrutar de aperitivos honestos y compartidos.",
+      "Buscamos expresar el máximo potencial de cada hortaliza, legumbre y oliva mendocina. Usamos ingredientes frescos de estación, emulsionados con la nobleza del Aceite de Oliva Virgen Extra.",
     badge: "100% Vegetal · Con AOVE · Sin TACC",
-    highlights: ["Salsa Huertana", "Tomates Secos", "Alcaucila", "Cremolacha", "Zanajioli"],
+    highlights: [
+      "Pasta de Aceituna Verde y Negra (var. Arauco)",
+      "Hummus de Garbanzo, Poroto Negro y Colorado",
+      "Alcaucila, Esparraguera, Babaganush, Zanajioli y más",
+    ],
     placeholderLabel: "FOTO: Delicatessen & Pastas Vegetales",
     imageSrc: "/images/category-delicatessen.webp",
     imageAlt:
@@ -172,15 +193,19 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
   },
   {
     id: "seleccion-tomate",
-    title: "Selección Tomate",
-    momentTrigger: "Si hay domingo en familia y pasta casera...",
-    momentSolution: "hay Tuco Huertana",
-    subtitle: "Tomates maduros y receta tradicional",
+    title: "Ediciones Especiales y Selección Tomate",
+    momentTrigger: "El corazón de nuestra cocina",
+    momentSolution: "Creaciones Especiales & Selección Tomate",
+    subtitle: "Creaciones de autor y esenciales con tomate real",
     description:
-      "Salsas caseras listas para servir, elaboradas con tomates mendocinos madurados en planta. El sabor entrañable de los almuerzos de domingo.",
-    badge: "Tomate Mendocino · Receta Casera",
-    highlights: ["Salsa Tuco", "Salsa Picante", "Ketchup Natural", "Salsa Barbacoa"],
-    placeholderLabel: "FOTO: Salsas de Tomate & Tuco",
+      "Recetas únicas donde el tiempo y la calidad de la materia prima logran sabores de intensidad inigualable: nuestros tesoros gastronómicos de autor junto a los clásicos de tomate real y especias naturales.",
+    badge: "Tomate Real · Creaciones de Autor · Sin TACC",
+    highlights: [
+      "Salsa Huertana, Pasta de Tomate, Tomates Secos, Pesto",
+      "Salsa Agridulce de Ciruela y Salsa Malbec",
+      "Kétchup Huertana, Barbacoa, Picante, Passata y Tuco",
+    ],
+    placeholderLabel: "FOTO: Ediciones Especiales y Selección Tomate",
     imageSrc: "/images/category-tomate.webp",
     imageAlt:
       "Botellas de la línea Selección Tomate Huertana sobre tronco de madera: Barbacoa, Passata, Ketchup, Salsa Tuco y Salsa de Tomate Picante",
@@ -188,15 +213,36 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/seleccion-tomate/`,
   },
   {
-    id: "gif-card",
-    title: "Packs y regalos",
-    momentTrigger: "Si hay reencuentro o alguien especial a quien agasajar...",
-    momentSolution: "hay Packs y Regalos Huertana",
-    subtitle: "Presentes con identidad de origen",
+    id: "dulces",
+    title: "Mermeladas de Autor",
+    momentTrigger: "El legado de la fruta",
+    momentSolution: "Mermeladas de Autor Huertana",
+    subtitle: "65% fruta y 35% azúcar · Cocción lenta y paciente",
     description:
-      "Cajas degustación y tarjetas de regalo pensadas para compartir la cultura gastronómica y la calidez de Mendoza con quienes más querés.",
-    badge: "Regalos & Experiencias",
-    highlights: ["Gift Card Digital", "Cajas Degustación", "Regalos de Autor"],
+      "Buscamos que cada fruta se exprese mediante procesos tradicionales con 65% de fruta y 35% de azúcar. Sin espesantes, gelificantes, colorantes ni conservantes químicos: pura evaporación paciente y trozos reales de fruta.",
+    badge: "65% Fruta · 35% Azúcar · Sin Espesantes",
+    highlights: [
+      "Carozo: Damasco, Durazno, Ciruela, Cereza",
+      "Pepita: Manzana, Pera, Membrillo, Jalea de Membrillo",
+      "Frutos Rojos y Regionales: Frutilla, Frambuesa, Zarzamora, Uva, Higo y Alcayota",
+    ],
+    placeholderLabel: "FOTO: Frascos Mermeladas de Autor",
+    imageSrc: "/images/category-mermeladas.webp",
+    imageAlt:
+      "Cuchara con mermelada artesanal Huertana sobre pocillo blanco, frutillas frescas y frasco de mermelada",
+    imagePosition: "object-[50%_48%]",
+    storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/dulces/`,
+  },
+  {
+    id: "gif-card",
+    title: "Packs y Regalos",
+    momentTrigger: "Presentes artesanales",
+    momentSolution: "Packs y Regalos Huertana",
+    subtitle: "Cajas de madera degustación y Gift Cards",
+    description:
+      "Cajas degustación con interior desmontable y tarjetas de regalo para compartir los sabores genuinos de Mendoza en ocasiones especiales y regalos empresariales.",
+    badge: "Regalos de Autor · Sin TACC",
+    highlights: ["Box Huertana de Madera", "Gift Card Digital", "Regalos Corporativos"],
     placeholderLabel: "FOTO: Cajas de Regalo & Gift Cards",
     imageSrc: "/images/category-packs.webp",
     imageAlt:

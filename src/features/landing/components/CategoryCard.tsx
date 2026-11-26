@@ -37,7 +37,11 @@ export function CategoryCard({ category }: CategoryCardProps) {
           </div>
         )}
 
-        <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#1B1B1B]">
+        <span className="font-ui text-[10px] font-bold uppercase tracking-[0.14em] text-[#9B773C]">
+          {category.badge}
+        </span>
+
+        <h3 className="mt-1 font-serif text-xl sm:text-2xl font-normal text-[#1B1B1B]">
           <Link
             href={detailHref}
             className="hover:text-[#9B773C] transition-colors focus-visible:outline-2 focus-visible:outline-[#C09B5D]"
@@ -45,6 +49,10 @@ export function CategoryCard({ category }: CategoryCardProps) {
             {category.title}
           </Link>
         </h3>
+
+        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#1B1B1B]/75">
+          {category.description}
+        </p>
       </div>
 
       <div className="mt-4 pt-3 border-t border-[#CCBFA4]/45">
@@ -52,7 +60,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
           href={detailHref}
           className="inline-flex w-full items-center justify-center rounded-full bg-[#C09B5D] py-2.5 px-5 font-ui text-xs font-bold uppercase tracking-[0.1em] text-[#1B1B1B] shadow-xs transition-colors hover:bg-[#AD874A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B1B1B]"
         >
-          Ver Propiedades →
+          Ver variedades y usos →
         </Link>
       </div>
     </article>

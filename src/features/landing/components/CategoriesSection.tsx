@@ -1,4 +1,4 @@
-import { HUERTANA_PRODUCT_LINES, HUERTANA_BRAND } from "../data/huertana.data";
+import { HUERTANA_BRAND, HUERTANA_PRODUCT_LINES } from "../data/huertana.data";
 import { CategoryCard } from "./CategoryCard";
 
 export function CategoriesSection() {
@@ -12,7 +12,7 @@ export function CategoriesSection() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#CCBFA4]/70 pb-6 sm:flex-row sm:items-end">
           <div>
             <span className="font-ui text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#9B773C]">
-              Elaboración artesanal · Hasta 45 variedades
+              Elaboración artesanal · Sin conservantes ni colorantes
             </span>
             <h2
               id="products-heading"
@@ -29,7 +29,7 @@ export function CategoriesSection() {
               rel="noopener noreferrer"
               className="inline-block rounded-full border border-[#C09B5D] bg-[#FFFDF8] px-5 py-2.5 font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#1B1B1B] transition-colors hover:bg-[#C09B5D]"
             >
-              Ver todo el catálogo →
+              Catálogo completo online →
             </a>
           </div>
         </div>

@@ -3,8 +3,15 @@ import { notFound } from "next/navigation";
 import { Header } from "@/features/landing/components/Header";
 import { Footer } from "@/features/landing/components/Footer";
 import { CategoryLiquidGlassView } from "@/features/landing/components/CategoryLiquidGlassView";
-import { HUERTANA_PRODUCT_LINES } from "@/features/landing/data/huertana.data";
-import { CATEGORY_BROCHURE_PROPERTIES } from "@/features/landing/data/products.data";
+import {
+  HUERTANA_ESSENCE,
+  HUERTANA_PRODUCT_LINES,
+} from "@/features/landing/data/huertana.data";
+import {
+  CATEGORY_BROCHURE_PROPERTIES,
+  HUERTANA_CATALOG_GROUPS,
+  HUERTANA_JAM_PROCESS,
+} from "@/features/landing/data/products.data";
 
 export function generateStaticParams() {
   return HUERTANA_PRODUCT_LINES.map((category) => ({
@@ -49,6 +56,11 @@ export default async function CategoryDetailPage({
       category.id as keyof typeof CATEGORY_BROCHURE_PROPERTIES
     ] ?? CATEGORY_BROCHURE_PROPERTIES.dulces;
 
+  const subgroups =
+    HUERTANA_CATALOG_GROUPS[
+      category.id as keyof typeof HUERTANA_CATALOG_GROUPS
+    ] ?? [];
+
   return (
     <>
       <Header />
@@ -57,6 +69,9 @@ export default async function CategoryDetailPage({
           category={category}
           allCategories={HUERTANA_PRODUCT_LINES}
           propertyBadges={propertyBadges}
+          subgroups={subgroups}
+          jamProcess={HUERTANA_JAM_PROCESS}
+          aoveHighlight={HUERTANA_ESSENCE.aoveHighlight}
         />
       </main>
       <Footer />

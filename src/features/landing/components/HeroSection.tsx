@@ -3,43 +3,60 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { HUERTANA_BRAND, HUERTANA_PRINCIPLES } from "../data/huertana.data";
+import { HUERTANA_BRAND, HUERTANA_ESSENCE } from "../data/huertana.data";
+import { BrochureSvgGlyph } from "./BrochureAnimatedIcons";
+import type { BrochureIconKind } from "../types/huertana.types";
 
 const HERO_PHOTOS = [
   {
     src: "/images/hero-picada-huertana.webp",
     alt: "Picada al aire libre con frascos de delicatessen Huertana, quesos, focaccia, pan artesanal y copas de vino",
     objectPosition: "object-[50%_58%]",
+    badge: "Delicatessen Saladas · Con AOVE",
+    caption: "Pastas de aceitunas Arauco, legumbres y vegetales de estación.",
   },
   {
     src: "/images/hero-mesa-huertana.webp",
     alt: "Degustación de pastas artesanales Huertana sobre mesa de madera junto a una botella de Malbec y copa grabada",
     objectPosition: "object-[50%_68%]",
+    badge: "Producción Visible · Maipú",
+    caption: "Transparencia en cada etapa y recetas tradicionales de familia.",
   },
   {
     src: "/images/about-elaboracion.webp",
     alt: "Mano sirviendo mermelada artesanal Huertana desde frasco de vidrio hacia un pocillo de cerámica",
     objectPosition: "object-[50%_30%]",
+    badge: "Mermeladas de Autor · 65% Fruta",
+    caption: "Cocción lenta y paciente sin espesantes ni conservantes químicos.",
   },
   {
     src: "/images/hero-copa-huertana.webp",
     alt: "Persona sonriendo con una copa de vino tinto grabada con el logo de Huertana",
     objectPosition: "object-[50%_18%]",
+    badge: "Origen Mendoza",
+    caption: "Sabores genuinos nacidos en Russell, Maipú.",
   },
 ] as const;
 
+const ESSENCE_ICON_MAP: Record<
+  "ingredients" | "gluten-free" | "plant-based",
+  BrochureIconKind
+> = {
+  ingredients: "mendoza-fruit",
+  "gluten-free": "gluten-free",
+  "plant-based": "plant-based",
+};
+
 export function HeroSection() {
-  const moments = HUERTANA_BRAND.moments;
-  const [index, setIndex] = useState(0);
-  const current = moments[index] || moments[0];
-  const activePhotoIndex = index % HERO_PHOTOS.length;
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const currentPhoto = HERO_PHOTOS[activePhotoIndex] ?? HERO_PHOTOS[0];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % moments.length);
-    }, 3200);
+      setActivePhotoIndex((prev) => (prev + 1) % HERO_PHOTOS.length);
+    }, 3800);
     return () => clearInterval(timer);
-  }, [moments.length]);
+  }, []);
 
   return (
     <section
@@ -49,38 +66,21 @@ export function HeroSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Columna Principal: Nosotros + Frases cambiantes */}
+          {/* Columna Principal: Portada + Nuestra Esencia */}
           <div className="flex flex-col items-start lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#CCBFA4] bg-[#FFFDF8] px-3.5 py-1 font-ui text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#9B773C]">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-[#C09B5D]"
                 aria-hidden="true"
               />
-              Nosotros · Russell, Maipú, Mendoza
+              {HUERTANA_ESSENCE.originBadge}
             </span>
 
-            {/* Headline Dinámico con frases cambiantes sincronizadas con las fotos */}
             <h1
               id="hero-heading"
-              className="mt-4 font-serif text-3xl leading-[1.15] font-normal tracking-tight text-[#1B1B1B] sm:text-5xl lg:text-[3.55rem]"
+              className="mt-4 font-serif text-3xl leading-[1.12] font-normal tracking-tight text-[#1B1B1B] sm:text-5xl lg:text-[3.45rem]"
             >
-              <span>Si hay </span>
-              <span className="inline-block relative min-w-[210px] sm:min-w-[420px]">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={current.slug}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="inline-block italic text-[#9B773C] font-medium underline decoration-[#C09B5D]/70 decoration-[2.5px] underline-offset-6"
-                  >
-                    {current.phrase}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-              <br />
-              <span className="text-[#1B1B1B]">hay Huertana.</span>
+              {HUERTANA_ESSENCE.slogan}
             </h1>
 
             <div
@@ -88,37 +88,60 @@ export function HeroSection() {
               aria-hidden="true"
             />
 
-            <p className="mt-4 sm:mt-5 max-w-2xl text-sm leading-relaxed text-[#1B1B1B]/85 sm:text-base sm:leading-7 font-light">
-              Somos una empresa familiar de Russell, Maipú, con{" "}
-              <strong className="font-medium text-[#1B1B1B]">
-                17 años transformando frutas y verduras de Mendoza en sabores
-                genuinos
-              </strong>
-              , como lo hacían nuestras abuelas.
-            </p>
+            <div className="mt-4 sm:mt-5 max-w-2xl">
+              <span className="font-ui text-[10px] font-bold uppercase tracking-[0.18em] text-[#9B773C]">
+                {HUERTANA_ESSENCE.eyebrow}
+              </span>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#1B1B1B]/85 sm:text-base sm:leading-7 font-light">
+                {HUERTANA_ESSENCE.description}
+              </p>
+            </div>
 
-            {/* Los 4 pilares de Nosotros */}
-            <div className="mt-6 w-full divide-y divide-[#CCBFA4]/50 border-y border-[#CCBFA4]/60">
-              {HUERTANA_PRINCIPLES.map((item) => (
+            {/* 3 íconos clave de esencia */}
+            <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+              {HUERTANA_ESSENCE.attributes.map((attr) => (
                 <div
-                  key={item.num}
-                  className="py-2.5 sm:py-3 flex items-baseline gap-3 sm:gap-4"
+                  key={attr.id}
+                  className="rounded-xl border border-[#CCBFA4]/80 bg-[#FFFDF8] p-3.5 flex items-start gap-3"
                 >
-                  <span className="font-ui text-xs font-bold text-[#9B773C] shrink-0">
-                    {item.num}.
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3ECE0] text-[#9B773C]">
+                    <BrochureSvgGlyph
+                      kind={ESSENCE_ICON_MAP[attr.icon]}
+                      className="h-4.5 w-4.5"
+                    />
                   </span>
-                  <div className="text-xs sm:text-sm leading-snug">
-                    <span className="font-serif font-medium text-[#1B1B1B]">
-                      {item.title}:{" "}
-                    </span>
-                    <span className="text-[#1B1B1B]/75">{item.detail}</span>
+                  <div className="min-w-0">
+                    <h2 className="font-serif text-sm font-medium text-[#1B1B1B] leading-snug">
+                      {attr.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs leading-snug text-[#1B1B1B]/75">
+                      {attr.description}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
+
+            {/* Espacio visual destacado para AOVE */}
+            <div className="mt-4 w-full rounded-2xl border border-[#C09B5D]/70 bg-[#FFFDF8] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C09B5D] text-[#FFFDF8] shadow-xs">
+                <BrochureSvgGlyph kind="aove" className="h-5 w-5" />
+              </span>
+              <div className="flex-1 min-w-0">
+                <span className="block font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
+                  {HUERTANA_ESSENCE.aoveHighlight.badge}
+                </span>
+                <p className="mt-0.5 font-serif text-base font-medium text-[#1B1B1B]">
+                  {HUERTANA_ESSENCE.aoveHighlight.title}
+                </p>
+                <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-[#1B1B1B]/80">
+                  {HUERTANA_ESSENCE.aoveHighlight.description}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Columna Derecha: Showcase Fotográfico sincronizado con las frases */}
+          {/* Columna Derecha: Showcase Fotográfico */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               <div className="rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-3.5 sm:p-4 shadow-sm">
@@ -146,22 +169,20 @@ export function HeroSection() {
                     );
                   })}
 
-                  {/* Leyenda sincronizada con la frase actual */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B1B1B]/80 via-[#1B1B1B]/40 to-transparent p-4 pt-12">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B1B1B]/85 via-[#1B1B1B]/45 to-transparent p-4 pt-12">
                     <AnimatePresence mode="wait">
                       <motion.div
-                        key={current.slug}
+                        key={currentPhoto.src}
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.25 }}
                       >
                         <p className="font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#C09B5D]">
-                          {current.badge}
+                          {currentPhoto.badge}
                         </p>
                         <p className="mt-0.5 font-serif text-sm text-[#FBF7EB]">
-                          {current.fullTrigger}{" "}
-                          <span className="italic">{current.solution}</span>
+                          {currentPhoto.caption}
                         </p>
                       </motion.div>
                     </AnimatePresence>
@@ -194,20 +215,20 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Indicadores sincronizados */}
+              {/* Indicadores */}
               <div
                 className="mt-3 flex items-center justify-center gap-2"
-                aria-label="Seleccionar momento institucional"
+                aria-label="Seleccionar fotografía de portada"
               >
-                {moments.map((moment, idx) => (
+                {HERO_PHOTOS.map((photo, idx) => (
                   <button
-                    key={moment.slug}
+                    key={photo.src}
                     type="button"
-                    onClick={() => setIndex(idx)}
-                    aria-label={`${moment.fullTrigger} ${moment.solution}`}
-                    aria-pressed={idx === index}
+                    onClick={() => setActivePhotoIndex(idx)}
+                    aria-label={photo.badge}
+                    aria-pressed={idx === activePhotoIndex}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === index
+                      idx === activePhotoIndex
                         ? "w-6 bg-[#C09B5D]"
                         : "w-2 bg-[#CCBFA4] hover:bg-[#C09B5D]/70"
                     }`}
