@@ -91,9 +91,9 @@ export function CategoryLiquidGlassView({
         <section className="mt-8 sm:mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Izquierda: Texto limpio y directo */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className="lg:col-span-5"
           >
             <span className="inline-block rounded-full border border-white/85 bg-[#FFFDF8]/70 backdrop-blur-md px-3.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">

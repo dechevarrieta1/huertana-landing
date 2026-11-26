@@ -174,20 +174,13 @@ export function FloatingPropertyPill({
 }: FloatingPropertyPillProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 10 }}
+      initial={false}
       animate={{
         opacity: 1,
         scale: 1,
         y: [0, -4, 0],
       }}
       transition={{
-        opacity: { duration: 0.4, delay: 0.1 + index * 0.1 },
-        scale: {
-          type: "spring",
-          stiffness: 260,
-          damping: 20,
-          delay: 0.1 + index * 0.1,
-        },
         y: {
           duration: 3.6 + index * 0.35,
           repeat: Infinity,

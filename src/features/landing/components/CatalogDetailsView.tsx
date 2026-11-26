@@ -33,6 +33,7 @@ export function CatalogDetailsView({
   const [activeGroupId, setActiveGroupId] = useState<string>(
     subgroups[0]?.id ?? "all"
   );
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const visibleGroups =
     activeGroupId === "all"
@@ -42,17 +43,16 @@ export function CatalogDetailsView({
   const activeSubgroup =
     subgroups.find((g) => g.id === activeGroupId) ?? subgroups[0];
 
+  const handleSelectGroup = (groupId: string) => {
+    setHasInteracted(true);
+    setActiveGroupId(groupId);
+  };
+
   return (
     <div className="space-y-8">
       {/* Sello destacado de AOVE para Delicatessen Saladas */}
       {category.id === "salados" && aoveHighlight && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="relative overflow-hidden rounded-2xl border border-[#C09B5D]/80 bg-gradient-to-r from-[#FFFDF8] via-[#FBF7EB] to-[#FFFDF8] p-5 shadow-xs"
-        >
+        <div className="relative overflow-hidden rounded-2xl border border-[#C09B5D]/80 bg-gradient-to-r from-[#FFFDF8] via-[#FBF7EB] to-[#FFFDF8] p-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <motion.span
               animate={{ scale: [1, 1.06, 1] }}
@@ -73,18 +73,12 @@ export function CatalogDetailsView({
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* Proceso HUERTANA para Mermeladas de Autor */}
       {category.id === "dulces" && jamProcess && jamProcess.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-5 sm:p-6 shadow-xs"
-        >
+        <div className="rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-5 sm:p-6 shadow-xs">
           <span className="font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
             El proceso HUERTANA · 65% fruta y 35% azúcar
           </span>
@@ -92,10 +86,6 @@ export function CatalogDetailsView({
             {jamProcess.map((step, idx) => (
               <motion.div
                 key={step.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
                 whileHover={{ y: -2 }}
                 className="rounded-xl border border-[#CCBFA4]/70 bg-[#FBF7EB] p-4 transition-colors hover:border-[#C09B5D]"
               >
@@ -113,7 +103,7 @@ export function CatalogDetailsView({
               </motion.div>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* Diagrama Botánico Unificado: Isologo -> Vectores de subcategoría -> Árbol de productos */}
@@ -132,10 +122,9 @@ export function CatalogDetailsView({
               className="absolute -inset-3 rounded-full border border-dashed border-[#C09B5D]/55"
             />
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={false}
               animate={{ scale: [1, 1.03, 1], opacity: 1 }}
               transition={{
-                opacity: { duration: 0.45 },
                 scale: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
               }}
               className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[#CCBFA4] bg-[#FBF7EB] p-3 shadow-[0_10px_28px_rgba(192,155,93,0.18)]"
@@ -160,49 +149,37 @@ export function CatalogDetailsView({
               className="h-full w-full overflow-visible"
               preserveAspectRatio="none"
             >
-              <motion.path
+              <path
                 d="M 200 0 L 200 22"
                 stroke="#C09B5D"
                 strokeWidth="1.75"
                 strokeLinecap="round"
                 fill="none"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
               />
               {subgroups.length > 1 && (
                 <>
-                  <motion.path
+                  <path
                     d="M 200 20 Q 120 22 65 46"
                     stroke="#C09B5D"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                     fill="none"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.55, delay: 0.15, ease: "easeOut" }}
                   />
-                  <motion.path
+                  <path
                     d="M 200 20 Q 280 22 335 46"
                     stroke="#C09B5D"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                     fill="none"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.55, delay: 0.15, ease: "easeOut" }}
                   />
                 </>
               )}
-              <motion.path
+              <path
                 d="M 200 20 L 200 46"
                 stroke="#C09B5D"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
                 fill="none"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
               />
             </svg>
           </div>
@@ -221,7 +198,7 @@ export function CatalogDetailsView({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveGroupId(group.id)}
+                  onClick={() => handleSelectGroup(group.id)}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.97 }}
                   className={`relative flex items-center gap-3 rounded-full border px-4 py-2 text-left transition-colors cursor-pointer ${
@@ -240,11 +217,11 @@ export function CatalogDetailsView({
 
                   <motion.span
                     animate={
-                      isSelected
+                      isSelected && hasInteracted
                         ? { scale: [1, 1.12, 1], rotate: [0, -5, 5, 0] }
                         : { scale: 1 }
                     }
-                    transition={{ duration: 0.55 }}
+                    transition={{ duration: 0.5 }}
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${
                       isSelected
                         ? "bg-[#C09B5D] text-[#1B1B1B]"
@@ -275,7 +252,7 @@ export function CatalogDetailsView({
                 type="button"
                 role="tab"
                 aria-selected={activeGroupId === "all"}
-                onClick={() => setActiveGroupId("all")}
+                onClick={() => handleSelectGroup("all")}
                 className={`rounded-full border px-4 py-2 font-ui text-[11px] font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                   activeGroupId === "all"
                     ? "border-[#1B1B1B] bg-[#1B1B1B] text-[#FBF7EB]"
@@ -294,29 +271,30 @@ export function CatalogDetailsView({
           >
             <motion.div
               key={`stem-${activeGroupId}`}
-              initial={{ scaleY: 0, opacity: 0 }}
+              initial={hasInteracted ? { scaleY: 0, opacity: 0 } : false}
               animate={{ scaleY: 1, opacity: 1 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
               className="h-full w-[2px] origin-top bg-[#C09B5D]/80"
             />
-            {[0, 1, 2].map((dot) => (
-              <motion.span
-                key={`${activeGroupId}-dot-${dot}`}
-                initial={{ y: -12, opacity: 0, scale: 0.5 }}
-                animate={{
-                  y: 16,
-                  opacity: [0, 1, 0],
-                  scale: [0.6, 1.1, 0.5],
-                  x: (dot - 1) * 14,
-                }}
-                transition={{
-                  duration: 0.7,
-                  delay: dot * 0.08,
-                  ease: "easeOut",
-                }}
-                className="absolute top-1 h-2 w-2 rounded-full bg-[#C09B5D]"
-              />
-            ))}
+            {hasInteracted &&
+              [0, 1, 2].map((dot) => (
+                <motion.span
+                  key={`${activeGroupId}-dot-${dot}`}
+                  initial={{ y: -12, opacity: 0, scale: 0.5 }}
+                  animate={{
+                    y: 16,
+                    opacity: [0, 1, 0],
+                    scale: [0.6, 1.1, 0.5],
+                    x: (dot - 1) * 14,
+                  }}
+                  transition={{
+                    duration: 0.7,
+                    delay: dot * 0.08,
+                    ease: "easeOut",
+                  }}
+                  className="absolute top-1 h-2 w-2 rounded-full bg-[#C09B5D]"
+                />
+              ))}
           </div>
 
           {activeSubgroup && activeGroupId !== "all" && (
@@ -327,13 +305,13 @@ export function CatalogDetailsView({
         </div>
 
         {/* Árbol botánico animado de ítems */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeGroupId}
-            initial={{ opacity: 0 }}
+            initial={hasInteracted ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             className="mt-2 space-y-10"
           >
             {visibleGroups.map((group) => (
@@ -341,6 +319,7 @@ export function CatalogDetailsView({
                 key={group.id}
                 group={group}
                 showHeader={true}
+                animateGrowth={hasInteracted}
               />
             ))}
           </motion.div>
