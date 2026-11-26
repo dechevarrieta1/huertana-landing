@@ -244,7 +244,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     badge: "Regalos de Autor · Sin TACC",
     highlights: ["Box Huertana de Madera", "Gift Card Digital", "Regalos Corporativos"],
     placeholderLabel: "FOTO: Cajas de Regalo & Gift Cards",
-    imageSrc: "/images/category-packs.webp",
+    imageSrc: "/images/category-packs-box.webp",
     imageAlt:
       "Caja de madera abierta de Packs y Regalos Huertana con frascos de Mermelada de Alcayota, Calabazeta y Cremolacha",
     imagePosition: "object-[50%_62%]",
@@ -314,7 +314,7 @@ export const HUERTANA_TOURISM: TourismConfig = {
       title: "Degustación",
       description:
         "Cierre con una degustación de entre 12 y 15 productos seleccionados, dentro de una línea que alcanza hasta 45 variedades.",
-      imageSrc: "/images/turismo-degustacion.webp",
+      imageSrc: "/images/turismo-degustacion-bandeja.webp",
       imageAlt:
         "Bandeja blanca de degustación Huertana con cucharitas doradas, Salsa Huertana, Pasta de Tomate Seco, Morrona y pan artesanal",
       imagePosition: "object-[50%_58%]",
