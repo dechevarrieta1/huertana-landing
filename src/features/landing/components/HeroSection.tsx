@@ -30,11 +30,25 @@ const HERO_PHOTOS = [
     caption: "Cocción lenta y paciente sin espesantes ni conservantes químicos.",
   },
   {
-    src: "/images/hero-copa-huertana.webp",
-    alt: "Persona sonriendo con una copa de vino tinto grabada con el logo de Huertana",
-    objectPosition: "object-[50%_18%]",
-    badge: "Origen Mendoza",
-    caption: "Sabores genuinos nacidos en Russell, Maipú.",
+    src: "/images/hero-delicatessen-mesa.webp",
+    alt: "Mesa al sol con frascos Huertana de Cremolacha, Zanajioli, Pasta de Poroto Negro y Alcaucila junto a copa de vino tinto, quesos y grissines",
+    objectPosition: "object-[50%_55%]",
+    badge: "Delicatessen · Mesa Compartida",
+    caption: "Cremolacha, Zanajioli, Poroto Negro y Alcaucila con AOVE.",
+  },
+  {
+    src: "/images/hero-esparraguera.webp",
+    alt: "Frasco de Esparraguera Huertana 100% vegetal sobre tabla de madera junto a espárragos frescos atados",
+    objectPosition: "object-[50%_52%]",
+    badge: "Vegetales de Estación",
+    caption: "Esparraguera 100% vegetal, elaborada con espárragos seleccionados.",
+  },
+  {
+    src: "/images/hero-packs-huertana.webp",
+    alt: "Caja de madera abierta Packs y Regalos Huertana con frascos de Mermelada de Alcayota, Calabazeta y Cremolacha",
+    objectPosition: "object-[50%_60%]",
+    badge: "Packs y Regalos de Autor",
+    caption: "Cajas de madera degustación para regalar sabores genuinos.",
   },
 ] as const;
 

@@ -246,7 +246,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     placeholderLabel: "FOTO: Cajas de Regalo & Gift Cards",
     imageSrc: "/images/category-packs.webp",
     imageAlt:
-      "Caja de madera de regalo Huertana con seis frascos degustación de mermeladas y delicatessen artesanales",
+      "Caja de madera abierta de Packs y Regalos Huertana con frascos de Mermelada de Alcayota, Calabazeta y Cremolacha",
     imagePosition: "object-[50%_62%]",
     storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/gif-card/`,
   },
@@ -316,8 +316,8 @@ export const HUERTANA_TOURISM: TourismConfig = {
         "Cierre con una degustación de entre 12 y 15 productos seleccionados, dentro de una línea que alcanza hasta 45 variedades.",
       imageSrc: "/images/turismo-degustacion.webp",
       imageAlt:
-        "Degustación de pasta de aceituna negra y pasta de aceituna verde Huertana con pan artesanal",
-      imagePosition: "object-[50%_55%]",
+        "Bandeja blanca de degustación Huertana con cucharitas doradas, Salsa Huertana, Pasta de Tomate Seco, Morrona y pan artesanal",
+      imagePosition: "object-[50%_58%]",
     },
   ],
   essenceTitle: "Nuestra esencia",
