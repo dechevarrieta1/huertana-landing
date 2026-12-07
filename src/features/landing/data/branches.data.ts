@@ -17,7 +17,7 @@ export const HUERTANA_BRANCHES: Branch[] = [
     "whatsapp": "+54 9 261 343-2657",
     "whatsappUrl": "https://wa.me/5492613432657?text=Hola%20Huertana,%20consulto%20por%20retiro%20en%20Russell%20Mendoza",
     "openingHours": "Lunes a Viernes de 9:00 a 17:00 hs · Visitas de 10:00 a 16:00 hs con reserva",
-    "description": "Origen y corazón de Huertana. Taller de elaboración artesanal con 65% fruta real y aceite de oliva virgen extra. Punto de retiro oficial.",
+    "description": "Origen y corazón de Huertana. Taller de elaboración artesanal con 65% fruta y aceite de oliva virgen extra. Punto de retiro oficial.",
     "isHeadquarters": true,
     "mapPosition": {
       "x": 31.75,

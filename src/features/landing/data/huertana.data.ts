@@ -40,7 +40,7 @@ export const HUERTANA_MOMENTS: MomentOption[] = [
     solution: "hay Mermelada Gourmet Huertana",
     productLine: "Mermeladas gourmet",
     storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/dulces/`,
-    badge: "65% Fruta Real · Sin Químicos",
+    badge: "65% Fruta · Sin Químicos",
     hint: "Damasco, Pera, Frutilla o Membrillo con quesos de campo y pan.",
     placeholderLabel: "FOTO: Sobremesa Familiar & Mermeladas Huertana",
   },
@@ -119,10 +119,10 @@ export const HUERTANA_ESSENCE: EssenceConfig = {
     "En Huertana creemos en lo simple. Nuestra labor diaria es expresar el máximo potencial de las frutas y verduras frescas, respetando sus ciclos naturales para transformar ingredientes nobles en sabores genuinos. Elaboramos cada producto sin conservantes ni colorantes, manteniendo lo esencial: sabor, textura y origen.",
   attributes: [
     {
-      id: "ingredientes-reales",
+      id: "ingredientes-seleccionados",
       icon: "ingredients",
-      title: "Ingredientes reales",
-      description: "Frutas y verduras frescas de estación, seleccionadas.",
+      title: "Ingredientes seleccionados",
+      description: "Frutas y verduras frescas de estación.",
     },
     {
       id: "libre-de-gluten",
@@ -196,10 +196,10 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     title: "Ediciones Especiales y Selección Tomate",
     momentTrigger: "El corazón de nuestra cocina",
     momentSolution: "Creaciones Especiales & Selección Tomate",
-    subtitle: "Creaciones de autor y esenciales con tomate real",
+    subtitle: "Creaciones de autor y esenciales de tomate",
     description:
-      "Recetas únicas donde el tiempo y la calidad de la materia prima logran sabores de intensidad inigualable: nuestros tesoros gastronómicos de autor junto a los clásicos de tomate real y especias naturales.",
-    badge: "Tomate Real · Creaciones de Autor · Sin TACC",
+      "Recetas únicas donde el tiempo y la calidad de la materia prima logran sabores de intensidad inigualable: nuestros tesoros gastronómicos de autor junto a los clásicos de tomate seleccionado y especias naturales.",
+    badge: "Tomate de Estación · Creaciones de Autor · Sin TACC",
     highlights: [
       "Salsa Huertana, Pasta de Tomate, Tomates Secos, Pesto",
       "Salsa Agridulce de Ciruela y Salsa Malbec",
@@ -219,7 +219,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     momentSolution: "Mermeladas de Autor Huertana",
     subtitle: "65% fruta y 35% azúcar · Cocción lenta y paciente",
     description:
-      "Buscamos que cada fruta se exprese mediante procesos tradicionales con 65% de fruta y 35% de azúcar. Sin espesantes, gelificantes, colorantes ni conservantes químicos: pura evaporación paciente y trozos reales de fruta.",
+      "Buscamos que cada fruta se exprese mediante procesos tradicionales con 65% de fruta y 35% de azúcar. Sin espesantes, gelificantes, colorantes ni conservantes químicos: pura evaporación paciente y trozos de fruta.",
     badge: "65% Fruta · 35% Azúcar · Sin Espesantes",
     highlights: [
       "Carozo: Damasco, Durazno, Ciruela, Cereza",
@@ -337,7 +337,7 @@ export const HUERTANA_TOURISM: TourismConfig = {
   ],
   tariff: {
     label: "Tarifas para Agencias",
-    price: "$10.000",
+    price: "$15.000",
     taxNote: "+IVA",
     unit: "por persona",
     conditions: [
@@ -365,7 +365,7 @@ export const HUERTANA_GOOGLE_REVIEWS: GoogleReviewItem[] = [
     relativeTime: "Hace 2 semanas",
     rating: 5,
     productMentioned: "Mermelada de Damasco y Salsa Malbec",
-    text: "La calidad se siente en la primera cucharada. Se nota la fruta real y el balance justo sin empalagar. Un producto mendocino de primer nivel.",
+    text: "La calidad se siente en la primera cucharada. Se nota la fruta genuina y el balance justo sin empalagar. Un producto mendocino de primer nivel.",
   },
   {
     id: "rev-2",

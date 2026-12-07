@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { HUERTANA_BRAND, HUERTANA_ESSENCE } from "../data/huertana.data";
-import { BrochureSvgGlyph } from "./BrochureAnimatedIcons";
+import { BrochureMedallion, BrochureSvgGlyph } from "./BrochureIcons";
 import type { BrochureIconKind } from "../types/huertana.types";
 
 const HERO_PHOTOS = [
@@ -111,19 +111,19 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* 3 íconos clave de esencia */}
+            {/* 3 íconos clave de esencia con medallones orgánicos del brochure */}
             <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
-              {HUERTANA_ESSENCE.attributes.map((attr) => (
+              {HUERTANA_ESSENCE.attributes.map((attr, idx) => (
                 <div
                   key={attr.id}
                   className="rounded-xl border border-[#CCBFA4]/80 bg-[#FFFDF8] p-3.5 flex items-start gap-3"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3ECE0] text-[#9B773C]">
-                    <BrochureSvgGlyph
-                      kind={ESSENCE_ICON_MAP[attr.icon]}
-                      className="h-4.5 w-4.5"
-                    />
-                  </span>
+                  <BrochureMedallion
+                    kind={ESSENCE_ICON_MAP[attr.icon]}
+                    variant={idx}
+                    sizeClass="h-10 w-10"
+                    iconClass="h-6 w-6"
+                  />
                   <div className="min-w-0">
                     <h2 className="font-serif text-sm font-medium text-[#1B1B1B] leading-snug">
                       {attr.title}
@@ -137,11 +137,11 @@ export function HeroSection() {
             </div>
 
             {/* Espacio visual destacado para AOVE */}
-            <div className="mt-4 w-full rounded-2xl border border-[#C09B5D]/70 bg-[#FFFDF8] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C09B5D] text-[#FFFDF8] shadow-xs">
-                <BrochureSvgGlyph kind="aove" className="h-5 w-5" />
+            <div className="relative mt-4 w-full overflow-hidden rounded-2xl border border-[#C09B5D]/70 bg-[#FFFDF8] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center gap-3.5">
+              <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C09B5D] text-[#FFFDF8] shadow-xs">
+                <BrochureSvgGlyph kind="aove" className="h-6 w-6" />
               </span>
-              <div className="flex-1 min-w-0">
+              <div className="relative z-10 flex-1 min-w-0">
                 <span className="block font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
                   {HUERTANA_ESSENCE.aoveHighlight.badge}
                 </span>
@@ -152,6 +152,14 @@ export function HeroSection() {
                   {HUERTANA_ESSENCE.aoveHighlight.description}
                 </p>
               </div>
+              <Image
+                src="/images/olivo-aove.png"
+                alt=""
+                width={1200}
+                height={1200}
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 object-contain opacity-30 sm:static sm:h-16 sm:w-16 sm:shrink-0 sm:opacity-80"
+              />
             </div>
           </div>
 

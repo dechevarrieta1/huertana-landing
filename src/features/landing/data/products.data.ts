@@ -26,7 +26,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "no-preservatives",
       label: "Sin conservantes químicos",
-      detail: "Trozos reales de fruta, color vibrante y sabor natural.",
+      detail: "Trozos de fruta, color vibrante y sabor natural.",
     },
     {
       icon: "gluten-free",
@@ -59,7 +59,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
   "seleccion-tomate": [
     {
       icon: "mendoza-fruit",
-      label: "Tomate real de estación",
+      label: "Tomate de estación",
       detail: "Solo tomate seleccionado, especias naturales y procesos cuidados.",
     },
     {
@@ -281,7 +281,7 @@ export const HUERTANA_CATALOG_GROUPS: Record<
       id: "esenciales-cocina",
       title: "Selección Tomate · Esenciales",
       intro:
-        "Redescubrí los clásicos de todos los días: aquí solo hay tomate real, especias naturales y procesos cuidados.",
+        "Redescubrí los clásicos de todos los días: aquí solo hay tomate seleccionado, especias naturales y procesos cuidados.",
       items: [
         {
           name: "Kétchup Huertana",
@@ -303,7 +303,7 @@ export const HUERTANA_CATALOG_GROUPS: Record<
         },
         {
           name: "Passata",
-          description: "Puré de tomate seleccionado. Simple, puro… tomate real.",
+          description: "Puré de tomate seleccionado. Simple, puro… tomate.",
           pairings: ["Salsas caseras", "Pizzas", "Pastas", "Guisos"],
         },
         {
@@ -1000,7 +1000,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     summary:
       "Emulsión de pimiento morrón seleccionado con aceite de oliva virgen extra y especias.",
     processNote:
-      "Una forma práctica y saludable de sumar vegetales reales reemplazando mayonesas comunes.",
+      "Una forma práctica y saludable de sumar vegetales frescos reemplazando mayonesas comunes.",
     ingredients:
       "Pimiento morrón seleccionado, aceite de oliva virgen extra y especias.",
     pairings: ["Picadas", "Milanesas", "Asados", "Bruschettas", "Decoración"],
@@ -1070,7 +1070,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     origin: "Mendoza",
     weightLabel: "170 g",
     summary:
-      "Textura de pedacitos reales de aceituna variedad Arauco ('criolla' mendocina), procesadas enteras sin carozo.",
+      "Textura de pedacitos de aceituna variedad Arauco ('criolla' mendocina), procesadas enteras sin carozo.",
     processNote:
       "Lavados previos con agua para reducir el tenor de sodio y resaltar el perfil frutal de la oliva.",
     ingredients:

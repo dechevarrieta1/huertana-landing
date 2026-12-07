@@ -144,6 +144,7 @@ export type BrochureIconKind =
   | "aove"
   | "mendoza-fruit"
   | "star-quality"
+  | "community-group"
   | "gift-share";
 
 export interface CategoryPropertyBadge {

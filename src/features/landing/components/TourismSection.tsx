@@ -1,25 +1,21 @@
 import Image from "next/image";
-import {
-  Leaf,
-  Award,
-  Star,
-  Users,
-  Clock,
-  Calendar,
-  Globe,
-  MapPin,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { Clock, Calendar, Globe, Users, Mail, Phone } from "lucide-react";
 import { HUERTANA_TOURISM } from "../data/huertana.data";
-import type { TourismReason } from "../types/huertana.types";
+import type { BrochureIconKind, TourismReason } from "../types/huertana.types";
+import { BrochureContactIcon, BrochureMedallion } from "./BrochureIcons";
 
-const REASON_ICONS: Record<TourismReason["icon"], typeof Leaf> = {
-  leaf: Leaf,
-  award: Award,
-  star: Star,
-  users: Users,
+const REASON_BROCHURE_ICONS: Record<TourismReason["icon"], BrochureIconKind> = {
+  leaf: "plant-based",
+  award: "mendoza-fruit",
+  star: "star-quality",
+  users: "community-group",
 };
+
+const TOURISM_ESSENCE_ICONS: readonly BrochureIconKind[] = [
+  "no-preservatives",
+  "gluten-free",
+  "artisan-craft",
+];
 
 export function TourismSection() {
   const {
@@ -30,6 +26,10 @@ export function TourismSection() {
     experienceTitle,
     reasons,
     steps,
+    essenceTitle,
+    essenceSubtitle,
+    essenceDescription,
+    essenceBadges,
     itinerary,
     tariff,
     contact,
@@ -89,27 +89,27 @@ export function TourismSection() {
           </h3>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {reasons.map((reason) => {
-              const Icon = REASON_ICONS[reason.icon];
-              return (
-                <div
-                  key={reason.id}
-                  className="rounded-2xl border border-[#CCBFA4]/70 bg-[#FBF7EB] p-5 flex flex-col items-start gap-3 transition-colors hover:border-[#C09B5D]"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#C09B5D] text-[#1B1B1B] shadow-xs">
-                    <Icon className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg font-medium text-[#1B1B1B]">
-                      {reason.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#1B1B1B]/75">
-                      {reason.description}
-                    </p>
-                  </div>
+            {reasons.map((reason, idx) => (
+              <div
+                key={reason.id}
+                className="rounded-2xl border border-[#CCBFA4]/70 bg-[#FBF7EB] p-5 flex flex-col items-start gap-3 transition-colors hover:border-[#C09B5D]"
+              >
+                <BrochureMedallion
+                  kind={REASON_BROCHURE_ICONS[reason.icon]}
+                  variant={idx}
+                  sizeClass="h-14 w-14"
+                  iconClass="h-9 w-9"
+                />
+                <div>
+                  <h4 className="font-serif text-lg font-medium text-[#1B1B1B]">
+                    {reason.title}
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-[#1B1B1B]/75">
+                    {reason.description}
+                  </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -158,6 +158,50 @@ export function TourismSection() {
           </div>
         </div>
 
+        {/* Nuestra Esencia del Brochure (3 medallones + De la huerta a la mesa) */}
+        <div className="mt-10 rounded-2xl border border-[#CCBFA4] bg-[#FBF7EB] p-6 sm:p-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7 flex flex-col gap-6 sm:flex-row sm:items-center">
+              <div className="shrink-0">
+                <span className="font-ui text-[10px] font-bold uppercase tracking-[0.18em] text-[#9B773C]">
+                  Sello institucional
+                </span>
+                <h3 className="mt-1 font-serif text-2xl font-normal text-[#1B1B1B]">
+                  {essenceTitle}
+                </h3>
+              </div>
+
+              <div className="grid w-full flex-1 grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-4">
+                {essenceBadges.map((label, idx) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center text-center gap-2.5"
+                  >
+                    <BrochureMedallion
+                      kind={TOURISM_ESSENCE_ICONS[idx] ?? "artisan-craft"}
+                      variant={idx + 1}
+                      sizeClass="h-14 w-14 sm:h-16 sm:w-16"
+                      iconClass="h-9 w-9 sm:h-10 sm:w-10"
+                    />
+                    <span className="text-[11px] sm:text-xs font-medium leading-snug text-[#1B1B1B]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 lg:border-l lg:border-[#CCBFA4]/70 lg:pl-8">
+              <span className="font-serif text-base italic text-[#9B773C]">
+                {essenceSubtitle}
+              </span>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#1B1B1B]/80">
+                {essenceDescription}
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Información para tu itinerario + Tarifas para Agencias */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Itinerario */}
@@ -197,40 +241,50 @@ export function TourismSection() {
               </div>
             </div>
 
-            {/* Canales directos de Turismo */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#CCBFA4]/60 pt-4 text-xs text-[#1B1B1B]/80">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#9B773C]" aria-hidden="true" />
-                {contact.address}
-              </span>
+            {/* Canales directos de Turismo con iconografía del brochure */}
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#CCBFA4]/60 pt-5 text-xs text-[#1B1B1B]/85 sm:grid-cols-2">
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#9B773C] underline underline-offset-4 decoration-[#CCBFA4]"
+                className="inline-flex items-center gap-2.5 hover:text-[#9B773C] transition-colors"
               >
-                <Mail className="h-3.5 w-3.5 text-[#9B773C]" aria-hidden="true" />
-                {contact.email}
+                <BrochureContactIcon
+                  kind="mail"
+                  className="h-7 w-7 shrink-0 text-[#C09B5D]"
+                />
+                <span className="underline underline-offset-4 decoration-[#CCBFA4]">
+                  {contact.email}
+                </span>
               </a>
+              <a
+                href={contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 hover:text-[#9B773C] transition-colors"
+              >
+                <BrochureContactIcon
+                  kind="whatsapp"
+                  className="h-7 w-7 shrink-0 text-[#C09B5D]"
+                />
+                <span>{contact.phoneDisplay}</span>
+              </a>
+              <span className="inline-flex items-center gap-2.5">
+                <BrochureContactIcon
+                  kind="pin"
+                  className="h-7 w-7 shrink-0 text-[#C09B5D]"
+                />
+                <span>{contact.address}</span>
+              </span>
               <a
                 href={contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#9B773C]"
+                className="inline-flex items-center gap-2.5 hover:text-[#9B773C] transition-colors"
               >
-                <svg
-                  className="h-3.5 w-3.5 text-[#9B773C]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                {contact.instagramHandle}
+                <BrochureContactIcon
+                  kind="instagram"
+                  className="h-7 w-7 shrink-0 text-[#C09B5D]"
+                />
+                <span>{contact.instagramHandle}</span>
               </a>
             </div>
           </div>

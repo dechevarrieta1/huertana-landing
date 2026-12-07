@@ -9,7 +9,7 @@ import type {
   CategoryItem,
   JamProcessStep,
 } from "../types/huertana.types";
-import { BrochureSvgGlyph } from "./BrochureAnimatedIcons";
+import { BrochureSvgGlyph } from "./BrochureIcons";
 import { SubcategoryVectorGlyph } from "./SubcategoryVectorGlyph";
 import { BotanicalTreeBranch } from "./BotanicalTreeBranch";
 
@@ -59,9 +59,9 @@ export function CatalogDetailsView({
               transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C09B5D] text-[#FFFDF8] shadow-[0_6px_16px_rgba(192,155,93,0.35)]"
             >
-              <BrochureSvgGlyph kind="aove" className="h-5 w-5" />
+              <BrochureSvgGlyph kind="aove" className="h-6 w-6" />
             </motion.span>
-            <div>
+            <div className="flex-1 min-w-0">
               <span className="font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
                 {aoveHighlight.badge}
               </span>
@@ -72,6 +72,14 @@ export function CatalogDetailsView({
                 {aoveHighlight.description}
               </p>
             </div>
+            <Image
+              src="/images/olivo-aove.png"
+              alt=""
+              width={1200}
+              height={1200}
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block h-20 w-20 shrink-0 object-contain opacity-85"
+            />
           </div>
         </div>
       )}
