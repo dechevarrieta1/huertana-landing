@@ -15,7 +15,7 @@ interface InteractiveBranchesMapProps {
 
 export function InteractiveBranchesMap({
   branches = HUERTANA_BRANCHES,
-  initialBranchId = "huertana-taller-central",
+  initialBranchId = "huertana-fabrica",
   className = "",
 }: InteractiveBranchesMapProps) {
   const [selectedBranchId, setSelectedBranchId] = useState<string | null>(

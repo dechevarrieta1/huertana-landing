@@ -15,7 +15,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
   dulces: [
     {
       icon: "mendoza-fruit",
-      label: "65% Fruta · 35% Azúcar",
+      label: "Fruta de estación",
       detail: "Fruta de estación en su estado óptimo de madurez.",
     },
     {
@@ -488,7 +488,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     ingredients: "Damascos, azúcar.",
     pairings: ["Budines", "Pastafrola", "Brownies", "Salsas agridulces"],
     properties: [
-      "65% fruta · 35% azúcar",
+      "Fruta de estación · Cocción lenta",
       "Cocción al vapor",
       "Sin endulzantes artificiales",
       "Certificación libre de gluten",
@@ -513,7 +513,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     pairings: ["Budines", "Pastafrola", "Brownies", "Salsas agridulces"],
     properties: [
       "Fruta orgánica del Valle de Uco",
-      "65% fruta · 35% azúcar",
+      "Cocción al vapor",
       "Sin conservantes ni colorantes",
       "Certificación libre de gluten",
     ],
@@ -636,7 +636,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     ingredients: "Membrillo, azúcar.",
     pairings: ["Quesos", "Pastafrola", "Budines", "Brownies"],
     properties: [
-      "65% fruta · 35% azúcar",
+      "Fruta de estación · Cocción lenta",
       "Sin endulzantes artificiales",
       "Sin conservantes ni colorantes",
       "Certificación libre de gluten",
@@ -705,7 +705,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
     ingredients: "Frambuesa, azúcar.",
     pairings: ["Cheesecake", "Chocolate amargo", "Yogurt", "Queso brie"],
     properties: [
-      "65% fruta · 35% azúcar",
+      "Fruta de estación · Cocción lenta",
       "Sin endulzantes artificiales",
       "Sin conservantes químicos",
       "Certificación libre de gluten",

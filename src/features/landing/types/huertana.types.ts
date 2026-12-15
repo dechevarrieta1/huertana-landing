@@ -122,8 +122,8 @@ export interface TourismConfig {
   tariff: {
     label: string;
     price: string;
-    taxNote: string;
-    unit: string;
+    taxNote?: string;
+    unit?: string;
     conditions: string[];
   };
   contact: {

@@ -36,7 +36,7 @@ export function BranchInfoCard({ branch, onClose }: BranchInfoCardProps) {
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-1.5 font-ui text-[10px] font-medium text-[#1B1B1B]/80">
           <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF7EB] border border-[#CCBFA4]/70 px-2.5 py-1">
-            <span className="h-2 w-2 rounded-full bg-[#C09B5D]" /> Taller Central
+            <span className="h-2 w-2 rounded-full bg-[#C09B5D]" /> Fábrica
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF7EB] border border-[#CCBFA4]/70 px-2.5 py-1">
             <span className="h-2 w-2 rounded-full bg-[#1B1B1B]" /> Distribución
@@ -56,7 +56,7 @@ export function BranchInfoCard({ branch, onClose }: BranchInfoCardProps) {
 
   const isHeadquarters = branch.isHeadquarters;
   const isHub =
-    branch.type === "centro_distribucion" || branch.type === "taller_central";
+    branch.type === "centro_distribucion" || branch.type === "fabrica";
 
   const officialWaMessage = encodeURIComponent(
     `Hola Huertana, me gustaría consultar por disponibilidad de productos en el punto de venta "${branch.name}" (${branch.locality}, ${branch.province}).`

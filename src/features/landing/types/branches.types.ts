@@ -1,4 +1,4 @@
-export type BranchType = "centro_distribucion" | "punto_venta" | "taller_central";
+export type BranchType = "centro_distribucion" | "punto_venta" | "fabrica";
 
 export interface Branch {
   id: string;

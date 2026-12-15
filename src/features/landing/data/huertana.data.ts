@@ -40,7 +40,7 @@ export const HUERTANA_MOMENTS: MomentOption[] = [
     solution: "hay Mermelada Gourmet Huertana",
     productLine: "Mermeladas gourmet",
     storeUrl: `${env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "")}/dulces/`,
-    badge: "65% Fruta · Sin Químicos",
+    badge: "Fruta de Estación · Sin Químicos",
     hint: "Damasco, Pera, Frutilla o Membrillo con quesos de campo y pan.",
     placeholderLabel: "FOTO: Sobremesa Familiar & Mermeladas Huertana",
   },
@@ -153,13 +153,13 @@ export const HUERTANA_PRINCIPLES: BrandPrinciple[] = [
     num: "01",
     title: "Calidad de Materia Prima",
     detail:
-      "Entendemos que cuando una fruta o verdura es cosechada en su estado óptimo organoléptico y de sanidad, no hace falta nada más. Nuestra labor es custodiar esa perfección aplicando procesos cuidados y recetas tradicionales de familia que preserven su esencia, utilizando exclusivamente Aceite de Oliva Virgen Extra en toda nuestra línea salada.",
+      "Entendemos que cuando una fruta o verdura es cosechada en su estado óptimo organoléptico y de sanidad, no hace falta nada más. Nuestra labor es custodiar esa perfección aplicando procesos cuidados y recetas tradicionales de familia que preserven su esencia.",
   },
   {
     num: "02",
     title: "Procesos Cuidados (PCC)",
     detail:
-      "Diseñamos y monitoreamos cada etapa de elaboración mediante Puntos Críticos de Control. Desde el lavado hasta el tratamiento térmico, cada paso está estandarizado para preservar las propiedades organolépticas y asegurar la estabilidad de nuestras conservas sin necesidad de aditivos químicos.",
+      "Diseñamos y monitoreamos cada etapa de elaboración mediante Puntos Críticos de Control. Desde el lavado hasta el tratamiento térmico, cada paso está estandarizado para preservar las propiedades organolépticas y asegurar la estabilidad de nuestras conservas sin necesidad de conservantes químicos.",
   },
   {
     num: "03",
@@ -217,10 +217,10 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     title: "Mermeladas de Autor",
     momentTrigger: "El legado de la fruta",
     momentSolution: "Mermeladas de Autor Huertana",
-    subtitle: "65% fruta y 35% azúcar · Cocción lenta y paciente",
+    subtitle: "Fruta de estación · Cocción lenta y paciente",
     description:
       "Buscamos que cada fruta se exprese mediante procesos tradicionales con 65% de fruta y 35% de azúcar. Sin espesantes, gelificantes, colorantes ni conservantes químicos: pura evaporación paciente y trozos de fruta.",
-    badge: "65% Fruta · 35% Azúcar · Sin Espesantes",
+    badge: "Fruta de Estación · Sin Espesantes · Sin TACC",
     highlights: [
       "Carozo: Damasco, Durazno, Ciruela, Cereza",
       "Pepita: Manzana, Pera, Membrillo, Jalea de Membrillo",
@@ -337,13 +337,10 @@ export const HUERTANA_TOURISM: TourismConfig = {
   ],
   tariff: {
     label: "Tarifas para Agencias",
-    price: "$15.000",
-    taxNote: "+IVA",
-    unit: "por persona",
+    price: "Consultar costo de la visita",
     conditions: [
       "Menores de 12 años, sin costo.",
       "Tarifa sujeta a modificaciones según temporada y disponibilidad.",
-      "Valores vigentes hasta diciembre de 2026 inclusive.",
     ],
   },
   contact: {

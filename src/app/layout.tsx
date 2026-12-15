@@ -103,7 +103,7 @@ const slatePro = localFont({
 export const metadata: Metadata = {
   title: "HUERTANA | Sabores genuinos de la familia · Mendoza, Argentina",
   description:
-    "Elaboración artesanal en Russell, Maipú, Mendoza: delicatessen vegetales con Aceite de Oliva Virgen Extra, ediciones especiales de tomate y mermeladas de autor con 65% de fruta. Sin conservantes ni colorantes y libre de gluten.",
+    "Elaboración artesanal en Russell, Maipú, Mendoza: delicatessen vegetales con Aceite de Oliva Virgen Extra, ediciones especiales de tomate y mermeladas de autor. Sin conservantes ni colorantes y libre de gluten.",
   keywords: [
     "Huertana",
     "mermeladas de autor",
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "HUERTANA | Sabores genuinos de la familia · Mendoza, Argentina",
     description:
-      "Delicatessen vegetales con AOVE, ediciones especiales de tomate y mermeladas de autor con 65% de fruta. Sin conservantes y certificadas libres de gluten.",
+      "Delicatessen vegetales con AOVE, ediciones especiales de tomate y mermeladas de autor. Sin conservantes y certificadas libres de gluten.",
     locale: "es_AR",
     type: "website",
   },

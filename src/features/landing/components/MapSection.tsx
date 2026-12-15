@@ -30,8 +30,7 @@ export function MapSection() {
           <p className="mt-3 text-sm sm:text-base text-[#1B1B1B]/80 leading-relaxed font-sans">
             Elaboramos en Russell, Maipú, Mendoza. Encontrá nuestras
             delicatessen saladas con AOVE, ediciones especiales de tomate y
-            mermeladas de autor con 65% de fruta en puntos de venta de todo el
-            país.
+            mermeladas de autor en puntos de venta de todo el país.
           </p>
         </div>
 

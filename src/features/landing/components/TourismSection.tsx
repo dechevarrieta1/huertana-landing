@@ -296,17 +296,21 @@ export function TourismSection() {
                 {tariff.label}
               </span>
 
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#1B1B1B]">
+              <div className="mt-5 flex flex-wrap items-baseline gap-2">
+                <span className="font-serif text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-[#1B1B1B]">
                   {tariff.price}
                 </span>
-                <span className="rounded-full bg-[#C09B5D] px-2.5 py-0.5 font-ui text-[10px] font-bold uppercase tracking-wider text-[#1B1B1B]">
-                  {tariff.taxNote}
-                </span>
+                {tariff.taxNote && (
+                  <span className="rounded-full bg-[#C09B5D] px-2.5 py-0.5 font-ui text-[10px] font-bold uppercase tracking-wider text-[#1B1B1B]">
+                    {tariff.taxNote}
+                  </span>
+                )}
               </div>
-              <p className="mt-1 font-ui text-xs font-medium uppercase tracking-wider text-[#1B1B1B]/80">
-                {tariff.unit}
-              </p>
+              {tariff.unit && (
+                <p className="mt-1 font-ui text-xs font-medium uppercase tracking-wider text-[#1B1B1B]/80">
+                  {tariff.unit}
+                </p>
+              )}
 
               <ul className="mt-5 space-y-1.5 border-t border-[#1B1B1B]/15 pt-4 text-xs text-[#1B1B1B]/85">
                 {tariff.conditions.map((cond) => (

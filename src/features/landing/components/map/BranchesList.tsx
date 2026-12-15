@@ -304,7 +304,7 @@ function StoreItemCard({
 
   const isHq = branch.isHeadquarters;
   const isHub =
-    branch.type === "centro_distribucion" || branch.type === "taller_central";
+    branch.type === "centro_distribucion" || branch.type === "fabrica";
 
   return (
     <div

@@ -26,7 +26,7 @@ const HERO_PHOTOS = [
     src: "/images/about-elaboracion.webp",
     alt: "Mano sirviendo mermelada artesanal Huertana desde frasco de vidrio hacia un pocillo de cerámica",
     objectPosition: "object-[50%_30%]",
-    badge: "Mermeladas de Autor · 65% Fruta",
+    badge: "Mermeladas de Autor · Fruta de Estación",
     caption: "Cocción lenta y paciente sin espesantes ni conservantes químicos.",
   },
   {

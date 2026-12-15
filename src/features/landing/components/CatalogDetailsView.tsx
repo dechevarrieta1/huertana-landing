@@ -88,7 +88,7 @@ export function CatalogDetailsView({
       {category.id === "dulces" && jamProcess && jamProcess.length > 0 && (
         <div className="rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-5 sm:p-6 shadow-xs">
           <span className="font-ui text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B773C]">
-            El proceso HUERTANA · 65% fruta y 35% azúcar
+            El proceso HUERTANA · Cocción lenta y tradicional
           </span>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {jamProcess.map((step, idx) => (

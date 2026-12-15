@@ -25,7 +25,7 @@ export function BranchMarker({
   onHover,
 }: BranchMarkerProps) {
   const isHub =
-    branch.type === "centro_distribucion" || branch.type === "taller_central";
+    branch.type === "centro_distribucion" || branch.type === "fabrica";
   const coords = position ?? branch.mapPosition;
 
   return (
@@ -59,7 +59,7 @@ export function BranchMarker({
             <span>{branch.province}</span>
             <span className="font-ui text-[9px] text-[#CCBFA4] uppercase tracking-wider">
               {branch.isHeadquarters
-                ? "Taller Central"
+                ? "Fábrica"
                 : storeCount
                 ? `${storeCount} ${storeCount === 1 ? "punto" : "puntos"}`
                 : "Punto de Venta"}
