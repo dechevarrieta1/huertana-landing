@@ -50,8 +50,9 @@ export function CatalogDetailsView({
 
   return (
     <div className="space-y-8">
-      {/* Sello destacado de AOVE para Delicatessen Saladas */}
-      {category.id === "salados" && aoveHighlight && (
+      {/* Sello destacado de AOVE para Delicatessen Saladas y Creaciones Especiales */}
+      {(category.id === "salados" || category.id === "creaciones-especiales") &&
+        aoveHighlight && (
         <div className="relative overflow-hidden rounded-2xl border border-[#C09B5D]/80 bg-gradient-to-r from-[#FFFDF8] via-[#FBF7EB] to-[#FFFDF8] p-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <motion.span

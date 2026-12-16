@@ -35,9 +35,11 @@ export function CategoriesSection() {
         </div>
 
         {/* Grid de líneas de producto */}
-        <div className="mt-6 sm:mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8">
+        <div className="mt-6 sm:mt-10 flex flex-wrap justify-center gap-5 sm:gap-8">
           {HUERTANA_PRODUCT_LINES.map((category) => (
-            <CategoryCard key={category.id} category={category} />
+            <div key={category.id} className="flex w-full sm:w-[calc(50%-1rem)]">
+              <CategoryCard category={category} />
+            </div>
           ))}
         </div>
       </div>

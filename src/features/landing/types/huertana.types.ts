@@ -153,9 +153,16 @@ export interface CategoryPropertyBadge {
   detail: string;
 }
 
+export type CategoryId =
+  | "dulces"
+  | "salados"
+  | "creaciones-especiales"
+  | "seleccion-tomate"
+  | "gif-card";
+
 export interface ProductItem {
   slug: string;
-  categoryId: "dulces" | "salados" | "seleccion-tomate" | "gif-card";
+  categoryId: CategoryId;
   name: string;
   botanicalName?: string;
   origin?: string;

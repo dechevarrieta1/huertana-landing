@@ -11,7 +11,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
   const detailHref = `/productos/${category.id}`;
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-5 shadow-xs transition-all duration-200 hover:border-[#C09B5D] sm:p-6">
+    <article className="group flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#CCBFA4] bg-[#FFFDF8] p-5 shadow-xs transition-all duration-200 hover:border-[#C09B5D] sm:p-6">
       <div>
         {category.imageSrc ? (
           <Link href={detailHref} className="block mb-4">

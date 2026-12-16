@@ -1,6 +1,7 @@
 import { env } from "@/lib/env";
 import type {
   CatalogSubgroup,
+  CategoryId,
   CategoryPropertyBadge,
   JamProcessStep,
   ProductItem,
@@ -9,7 +10,7 @@ import type {
 const BASE_STORE = env.NEXT_PUBLIC_STORE_URL.replace(/\/+$/, "");
 
 export const CATEGORY_BROCHURE_PROPERTIES: Record<
-  "dulces" | "salados" | "seleccion-tomate" | "gif-card",
+  CategoryId,
   CategoryPropertyBadge[]
 > = {
   dulces: [
@@ -43,7 +44,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "plant-based",
       label: "100% Vegetal",
-      detail: "Aceitunas Arauco, legumbres y hortalizas frescas de estación.",
+      detail: "Aceitunas Arauco y legumbres seleccionadas de estación.",
     },
     {
       icon: "no-preservatives",
@@ -56,6 +57,28 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
       detail: "Elaboración controlada y producción visible.",
     },
   ],
+  "creaciones-especiales": [
+    {
+      icon: "aove",
+      label: "100% Aceite de Oliva Virgen Extra",
+      detail: "Base noble en vegetales de estación y creaciones de autor.",
+    },
+    {
+      icon: "plant-based",
+      label: "100% Vegetal",
+      detail: "Hortalizas frescas, hierbas aromáticas y recetas propias.",
+    },
+    {
+      icon: "no-preservatives",
+      label: "Sin conservantes ni colorantes",
+      detail: "Elaboración controlada y producción visible sin aditivos.",
+    },
+    {
+      icon: "gluten-free",
+      label: "Certificado Libre de Gluten",
+      detail: "Apto Sin Gluten para picadas, pastas y cocina diaria.",
+    },
+  ],
   "seleccion-tomate": [
     {
       icon: "mendoza-fruit",
@@ -65,7 +88,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "aove",
       label: "Con Aceite de Oliva Virgen Extra",
-      detail: "Base noble en creaciones especiales y salsas caseras.",
+      detail: "Base noble en nuestra Salsa Tuco y salsas caseras.",
     },
     {
       icon: "no-preservatives",
@@ -121,7 +144,7 @@ export const HUERTANA_JAM_PROCESS: JamProcessStep[] = [
 ];
 
 export const HUERTANA_CATALOG_GROUPS: Record<
-  "salados" | "seleccion-tomate" | "dulces" | "gif-card",
+  CategoryId,
   CatalogSubgroup[]
 > = {
   salados: [
@@ -176,6 +199,40 @@ export const HUERTANA_CATALOG_GROUPS: Record<
           description:
             "Con el toque justo de carácter para quienes buscan un sabor con personalidad.",
           pairings: ["Nachos", "Tacos", "Quesadillas", "Picadas"],
+        },
+      ],
+    },
+  ],
+  "creaciones-especiales": [
+    {
+      id: "creaciones-especiales",
+      title: "Creaciones Especiales",
+      intro:
+        "Nuestros “tesoros” gastronómicos. Elaboraciones de autor diseñadas para quienes buscan un toque de distinción en cada bocado.",
+      items: [
+        {
+          name: "Pesto de Albahaca",
+          description:
+            "Albahaca fresca, nueces, ajo seleccionado y AOVE. El aroma de la huerta en un clásico mediterráneo.",
+          pairings: ["Pastas", "Empanadas caprese", "Bruschettas", "Milanesas"],
+        },
+        {
+          name: "Salsa Huertana",
+          description:
+            "Nuestra receta secreta de la casa: berenjena, tomates y vegetales en equilibrio honesto y sorprendente.",
+          pairings: ["Asados", "Pollo al disco", "Pastas", "Papas", "Guisos"],
+        },
+        {
+          name: "Salsa Agridulce de Ciruela",
+          description:
+            "Agridulce de ciruelas de estación, especiadas con mostaza en grano y un blend secreto de especias aromáticas.",
+          pairings: ["Carré de cerdo", "Carnes", "Pescados", "Tablas de quesos"],
+        },
+        {
+          name: "Salsa Malbec",
+          description:
+            "Reducción artesanal de uva variedad Malbec. Un homenaje a nuestra tierra mendocina.",
+          pairings: ["Carnes rojas", "Quesos azules", "Peras al vino", "Postres"],
         },
       ],
     },
@@ -234,10 +291,10 @@ export const HUERTANA_CATALOG_GROUPS: Record<
   ],
   "seleccion-tomate": [
     {
-      id: "creaciones-especiales",
-      title: "Creaciones Especiales",
+      id: "esenciales-cocina",
+      title: "Selección Tomate · Esenciales",
       intro:
-        "Nuestros “tesoros” gastronómicos. Elaboraciones de autor diseñadas para quienes buscan un toque de distinción en cada bocado.",
+        "Redescubrí los clásicos de todos los días: aquí solo hay tomate seleccionado, especias naturales y procesos cuidados.",
       items: [
         {
           name: "Pasta de Tomate",
@@ -251,38 +308,6 @@ export const HUERTANA_CATALOG_GROUPS: Record<
             "Tomates de selección deshidratados, conservados en AOVE, de consistencia carnosa y sabor único.",
           pairings: ["Picadas", "Pastas al disco", "Guisos", "Pizzas"],
         },
-        {
-          name: "Pesto de Albahaca",
-          description:
-            "Albahaca fresca, nueces, ajo seleccionado y AOVE. El aroma de la huerta en un clásico mediterráneo.",
-          pairings: ["Pastas", "Empanadas caprese", "Bruschettas", "Milanesas"],
-        },
-        {
-          name: "Salsa Huertana",
-          description:
-            "Nuestra receta secreta de la casa: berenjena, tomates y vegetales en equilibrio honesto y sorprendente.",
-          pairings: ["Asados", "Pollo al disco", "Pastas", "Papas", "Guisos"],
-        },
-        {
-          name: "Salsa Agridulce de Ciruela",
-          description:
-            "Agridulce de ciruelas de estación, especiadas con mostaza en grano y un blend secreto de especias aromáticas.",
-          pairings: ["Carré de cerdo", "Carnes", "Pescados", "Tablas de quesos"],
-        },
-        {
-          name: "Salsa Malbec",
-          description:
-            "Reducción artesanal de uva variedad Malbec. Un homenaje a nuestra tierra mendocina.",
-          pairings: ["Carnes rojas", "Quesos azules", "Peras al vino", "Postres"],
-        },
-      ],
-    },
-    {
-      id: "esenciales-cocina",
-      title: "Selección Tomate · Esenciales",
-      intro:
-        "Redescubrí los clásicos de todos los días: aquí solo hay tomate seleccionado, especias naturales y procesos cuidados.",
-      items: [
         {
           name: "Kétchup Huertana",
           description:
@@ -786,7 +811,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   // ==================== DELICATESSEN (salados) ====================
   {
     slug: "pasta-de-tomates-secos",
-    categoryId: "salados",
+    categoryId: "seleccion-tomate",
     name: "Pasta de Tomates Secos",
     botanicalName: "Lycopersicon esculentum",
     origin: "Valle de Uco, Mendoza",
@@ -810,7 +835,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "salsa-huertana",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Salsa Huertana",
     botanicalName: "Vegetales asados al estilo mendocino",
     origin: "Russell, Maipú, Mendoza",
@@ -841,7 +866,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "alcaucila2",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Alcaucila",
     botanicalName: "Cynara scolymus",
     origin: "Mendoza",
@@ -867,7 +892,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "zanajioli",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Zanajioli",
     botanicalName: "Daucus carota",
     origin: "Mendoza",
@@ -891,7 +916,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "cremolacha",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Cremolacha",
     botanicalName: "Beta vulgaris",
     origin: "Mendoza",
@@ -917,7 +942,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "esparraguera",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Esparraguera",
     botanicalName: "Asparagus officinalis",
     origin: "Mendoza",
@@ -943,7 +968,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "espinaqueta",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Espinaqueta",
     botanicalName: "Spinacia oleracea",
     origin: "Mendoza",
@@ -967,7 +992,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "calabazeta2",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Calabazeta",
     botanicalName: "Cucurbita moschata · Variedad Coquena",
     origin: "Mendoza",
@@ -992,7 +1017,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "morrona",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Morrona",
     botanicalName: "Capsicum annuum",
     origin: "Mendoza",
@@ -1040,7 +1065,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "pesto-de-albahaca",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Pesto de Albahaca",
     botanicalName: "Ocimum basilicum",
     origin: "Valle de Uco & Maipú, Mendoza",
@@ -1157,7 +1182,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "tomates-secos-enteros",
-    categoryId: "salados",
+    categoryId: "seleccion-tomate",
     name: "Tomates Secos Enteros",
     botanicalName: "Lycopersicon esculentum",
     origin: "Valle de Uco, Mendoza",
@@ -1181,7 +1206,7 @@ export const HUERTANA_PRODUCTS: ProductItem[] = [
   },
   {
     slug: "salsa-agridulce-de-ciruela",
-    categoryId: "salados",
+    categoryId: "creaciones-especiales",
     name: "Salsa Agridulce de Ciruela",
     botanicalName: "Prunus domestica · Inspiración chutney",
     origin: "Finca propia · Russell, Maipú",
