@@ -43,13 +43,6 @@ const HERO_PHOTOS = [
     badge: "Vegetales de Estación",
     caption: "Esparraguera 100% vegetal, elaborada con espárragos seleccionados.",
   },
-  {
-    src: "/images/hero-packs-huertana.webp",
-    alt: "Caja de madera abierta Packs y Regalos Huertana con frascos de Mermelada de Alcayota, Calabazeta y Cremolacha",
-    objectPosition: "object-[50%_60%]",
-    badge: "Packs y Regalos de Autor",
-    caption: "Cajas de madera degustación para regalar sabores genuinos.",
-  },
 ] as const;
 
 const ESSENCE_ICON_MAP: Record<
