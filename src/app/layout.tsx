@@ -109,7 +109,6 @@ export const metadata: Metadata = {
     "mermeladas de autor",
     "delicatessen vegetales",
     "sin gluten",
-    "sin TACC",
     "agroturismo Mendoza",
     "visitas guiadas Maipú",
     "Russell Maipú",

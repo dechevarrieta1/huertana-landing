@@ -31,7 +31,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "gluten-free",
       label: "Certificado Libre de Gluten",
-      detail: "Aptas Sin TACC y 100% de origen vegetal.",
+      detail: "Aptas Sin Gluten y 100% de origen vegetal.",
     },
   ],
   salados: [
@@ -75,7 +75,7 @@ export const CATEGORY_BROCHURE_PROPERTIES: Record<
     {
       icon: "gluten-free",
       label: "Certificado Libre de Gluten",
-      detail: "Apto Sin TACC para disfrutar en toda la cocina diaria.",
+      detail: "Apto Sin Gluten para disfrutar en toda la cocina diaria.",
     },
   ],
   "gif-card": [

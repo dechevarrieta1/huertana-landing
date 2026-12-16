@@ -128,7 +128,7 @@ export const HUERTANA_ESSENCE: EssenceConfig = {
       id: "libre-de-gluten",
       icon: "gluten-free",
       title: "Certificado Libre de Gluten",
-      description: "Elaboración controlada y certificada Sin TACC.",
+      description: "Elaboración controlada y certificada Sin Gluten.",
     },
     {
       id: "cien-vegetal",
@@ -178,7 +178,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     subtitle: "Emulsionadas exclusivamente con Aceite de Oliva Virgen Extra",
     description:
       "Buscamos expresar el máximo potencial de cada hortaliza, legumbre y oliva mendocina. Usamos ingredientes frescos de estación, emulsionados con la nobleza del Aceite de Oliva Virgen Extra.",
-    badge: "100% Vegetal · Con AOVE · Sin TACC",
+    badge: "100% Vegetal · Con AOVE · Sin Gluten",
     highlights: [
       "Pasta de Aceituna Verde y Negra (var. Arauco)",
       "Hummus de Garbanzo, Poroto Negro y Colorado",
@@ -199,7 +199,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     subtitle: "Creaciones de autor y esenciales de tomate",
     description:
       "Recetas únicas donde el tiempo y la calidad de la materia prima logran sabores de intensidad inigualable: nuestros tesoros gastronómicos de autor junto a los clásicos de tomate seleccionado y especias naturales.",
-    badge: "Tomate de Estación · Creaciones de Autor · Sin TACC",
+    badge: "Tomate de Estación · Creaciones de Autor · Sin Gluten",
     highlights: [
       "Salsa Huertana, Pasta de Tomate, Tomates Secos, Pesto",
       "Salsa Agridulce de Ciruela y Salsa Malbec",
@@ -220,7 +220,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     subtitle: "Fruta de estación · Cocción lenta y paciente",
     description:
       "Buscamos que cada fruta se exprese mediante procesos tradicionales con 65% de fruta y 35% de azúcar. Sin espesantes, gelificantes, colorantes ni conservantes químicos: pura evaporación paciente y trozos de fruta.",
-    badge: "Fruta de Estación · Sin Espesantes · Sin TACC",
+    badge: "Fruta de Estación · Sin Espesantes · Sin Gluten",
     highlights: [
       "Carozo: Damasco, Durazno, Ciruela, Cereza",
       "Pepita: Manzana, Pera, Membrillo, Jalea de Membrillo",
@@ -241,7 +241,7 @@ export const HUERTANA_PRODUCT_LINES: CategoryItem[] = [
     subtitle: "Cajas de madera degustación y Gift Cards",
     description:
       "Cajas degustación con interior desmontable y tarjetas de regalo para compartir los sabores genuinos de Mendoza en ocasiones especiales y regalos empresariales.",
-    badge: "Regalos de Autor · Sin TACC",
+    badge: "Regalos de Autor · Sin Gluten",
     highlights: ["Box Huertana de Madera", "Gift Card Digital", "Regalos Corporativos"],
     placeholderLabel: "FOTO: Cajas de Regalo & Gift Cards",
     imageSrc: "/images/category-packs-box.webp",
@@ -336,7 +336,7 @@ export const HUERTANA_TOURISM: TourismConfig = {
     { label: "Capacidad", value: "Grupos reducidos de hasta 20 personas" },
   ],
   tariff: {
-    label: "Tarifas para Agencias",
+    label: "Tarifas",
     price: "Consultar costo de la visita",
     conditions: [
       "Menores de 12 años, sin costo.",
