@@ -16,13 +16,6 @@ const HERO_PHOTOS = [
     caption: "Pastas de aceitunas Arauco, legumbres y vegetales de estación.",
   },
   {
-    src: "/images/hero-mesa-huertana.webp",
-    alt: "Degustación de pastas artesanales Huertana sobre mesa de madera junto a una botella de Malbec y copa grabada",
-    objectPosition: "object-[50%_68%]",
-    badge: "Producción Visible · Maipú",
-    caption: "Transparencia en cada etapa y recetas tradicionales de familia.",
-  },
-  {
     src: "/images/about-elaboracion.webp",
     alt: "Mano sirviendo mermelada artesanal Huertana desde frasco de vidrio hacia un pocillo de cerámica",
     objectPosition: "object-[50%_30%]",
@@ -42,6 +35,13 @@ const HERO_PHOTOS = [
     objectPosition: "object-[50%_52%]",
     badge: "Vegetales de Estación",
     caption: "Esparraguera 100% vegetal, elaborada con espárragos seleccionados.",
+  },
+  {
+    src: "/images/hero-packs-huertana.webp",
+    alt: "Caja de madera abierta Packs y Regalos Huertana con frascos de Mermelada de Alcayota, Calabazeta y Cremolacha",
+    objectPosition: "object-[50%_60%]",
+    badge: "Packs y Regalos de Autor",
+    caption: "Cajas de madera degustación para regalar sabores genuinos.",
   },
 ] as const;
 
